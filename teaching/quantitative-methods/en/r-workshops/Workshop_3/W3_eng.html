@@ -225,6 +225,7 @@
 <li>Make a table of descriptive statistics for several variables</li>
 <li>Draw a scatter plot with a regression line and save it as an image</li>
 <li>Estimate and interpret a bivariate regression with <code>lm()</code></li>
+<li>Test whether a slope is statistically different from 0</li>
 <li>Extract coefficients, R² and the number of observations from a model</li>
 <li>Make a regression table with stargazer</li>
 <li>You need all of this for assignment 2</li>
@@ -292,7 +293,7 @@
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a><span class="fu">library</span>(stargazer)</span>
 <span id="cb8-2"><a href="" aria-label="2"></a><span class="fu">stargazer</span>(<span class="fu">round</span>(desc, <span class="dv">2</span>), <span class="at">type =</span> <span class="st">"html"</span>, <span class="at">summary =</span> <span class="cn">FALSE</span>,</span>
 <span id="cb8-3"><a href="" aria-label="3"></a>          <span class="at">out =</span> <span class="st">"descriptive.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The file ends up in the working directory and appears under <strong>Files</strong>. In the assignment, choose <strong>Add</strong> (<strong>Lägg till</strong> in the Swedish assignment) when it asks whether the file should be added to your submission. In your own work, open the HTML file in a web browser and copy the table into Word.</p>
+<p>The file ends up in the working directory and appears under <strong>Files</strong>. R also prints the table’s HTML code in the console. That is as it should be: the table is in the file. In the assignment, choose <strong>Add</strong> (<strong>Lägg till</strong> in the Swedish assignment) when it asks whether the file should be added to your submission. In your own work, open the HTML file in a web browser and copy the table into Word.</p>
 </section>
 <section id="scatter-plot" class="slide level2">
 <h2>Scatter plot</h2>
@@ -327,11 +328,11 @@
 <section id="reading-the-output" class="slide level2">
 <h2>Reading the output</h2>
 <ul>
-<li><strong>Estimate</strong> for <code>share_unemployed</code> is the slope coefficient: how much turnout changes on average when the share of unemployed increases by one percentage point. Here it is −0.52.</li>
-<li><strong>(Intercept)</strong> is the estimated turnout when the share of unemployed is 0.</li>
-<li><strong>Std. Error</strong> is the standard error, the uncertainty of the estimate.</li>
-<li><strong>t value</strong> and <strong>Pr(&gt;|t|)</strong> are the t-value and the p-value for the null hypothesis that the coefficient is 0. A p-value below 0.05 means that the relationship is statistically significant at the 5 percent level.</li>
-<li><strong>Multiple R-squared</strong> is R²: the share of the variation in turnout that the model explains, here 0.23.</li>
+<li><strong>Estimate</strong> on the row <code>share_unemployed</code> is the slope coefficient, here −0.52.</li>
+<li><strong>Estimate</strong> on the row <strong>(Intercept)</strong> is the intercept, here 86.52.</li>
+<li><strong>Std. Error</strong>, the column after <strong>Estimate</strong>, is the standard error.</li>
+<li><strong>t value</strong> and <strong>Pr(&gt;|t|)</strong> are the t-value and the p-value, two other ways of showing whether the coefficient is statistically different from 0. The course material does not cover them; we use the estimate and the standard error instead, as a later slide shows.</li>
+<li><strong>Multiple R-squared</strong>, near the end of the output, is R², here 0.23.</li>
 </ul>
 </section>
 <section id="finding-the-slope-in-the-output" class="slide level2">
@@ -351,17 +352,15 @@
 <blockquote>
 <p>A municipality where the share of unemployed is one percentage point higher has, on average, 0.52 percentage points lower turnout.</p>
 </blockquote>
-<p>This is an association and not necessarily an effect. Municipalities with many unemployed people may differ from other municipalities in many other ways that also affect turnout. How to control for such differences is the topic of workshop 4.</p>
 </section>
-<section id="how-well-does-the-model-fit" class="slide level2">
-<h2>How well does the model fit?</h2>
-<p>The last lines of <code>summary(m1)</code> show how well the model fits the data. The measure used in this course is R²:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-label="1"></a><span class="fu">summary</span>(m1)<span class="sc">$</span>r.squared    <span class="co"># R²</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li><strong>R²</strong> is the share of the variation in turnout that the model explains, between 0 and 1.</li>
-</ul>
-<p>The output also shows “Residual standard error”, which is not used in this course.</p>
-<p>A small p-value does not mean a good fit. With many observations, even a model that explains very little can have a clearly significant slope.</p>
+<section id="is-the-slope-statistically-different-from-0" class="slide level2">
+<h2>Is the slope statistically different from 0?</h2>
+<p>The code below calculates a 95% confidence interval for the slope; lecture 2 explains how the interval is used:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-label="1"></a>coefs <span class="ot">&lt;-</span> <span class="fu">summary</span>(m1)<span class="sc">$</span>coefficients</span>
+<span id="cb14-2"><a href="" aria-label="2"></a>b  <span class="ot">&lt;-</span> coefs[<span class="st">"share_unemployed"</span>, <span class="st">"Estimate"</span>]</span>
+<span id="cb14-3"><a href="" aria-label="3"></a>se <span class="ot">&lt;-</span> coefs[<span class="st">"share_unemployed"</span>, <span class="st">"Std. Error"</span>]</span>
+<span id="cb14-4"><a href="" aria-label="4"></a><span class="fu">c</span>(b <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se, b <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The interval runs from −0.64 to −0.40 and does not cover 0.</p>
 </section>
 <section id="single-values-from-the-model" class="slide level2">
 <h2>Single values from the model</h2>
@@ -376,13 +375,14 @@
 <h2>Regression table</h2>
 <p>stargazer makes a regression table with one column per model:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-label="1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(turnout <span class="sc">~</span> share_young, <span class="at">data =</span> muni)</span>
-<span id="cb16-2"><a href="" aria-label="2"></a><span class="fu">stargazer</span>(m1, m2, <span class="at">type =</span> <span class="st">"text"</span>)</span>
-<span id="cb16-3"><a href="" aria-label="3"></a><span class="fu">stargazer</span>(m1, m2, <span class="at">type =</span> <span class="st">"html"</span>, <span class="at">out =</span> <span class="st">"regressions.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>With <code>type = "text"</code> you see the table directly in the console, and with <code>type = "html"</code> and <code>out</code> you save it as a file. The table shows the coefficients with standard errors in parentheses, stars for significance, and the number of observations and R² for each model.</p>
+<span id="cb16-2"><a href="" aria-label="2"></a><span class="fu">stargazer</span>(m1, m2, <span class="at">type =</span> <span class="st">"text"</span>, <span class="at">omit.stat =</span> <span class="fu">c</span>(<span class="st">"f"</span>, <span class="st">"ser"</span>))</span>
+<span id="cb16-3"><a href="" aria-label="3"></a><span class="fu">stargazer</span>(m1, m2, <span class="at">type =</span> <span class="st">"html"</span>, <span class="at">omit.stat =</span> <span class="fu">c</span>(<span class="st">"f"</span>, <span class="st">"ser"</span>),</span>
+<span id="cb16-4"><a href="" aria-label="4"></a>          <span class="at">out =</span> <span class="st">"regressions.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>With <code>type = "text"</code> you see the table directly in the console, and with <code>type = "html"</code> and <code>out</code> you save it as a file. R also prints the table’s HTML code in the console. That is as it should be: the table is in the file. The table shows the coefficients with standard errors in parentheses, stars for significance, and the number of observations and R² for each model. <code>omit.stat = c("f", "ser")</code> leaves out the F statistic and the residual standard error, which are not used in this course.</p>
 </section>
 <section id="stars-and-decimals-in-the-two-tables" class="slide level2">
 <h2>Stars and decimals in the two tables</h2>
-<p><code>summary()</code> and stargazer do not use the stars in the same way:</p>
+<p><code>summary()</code> and stargazer do not use the stars in the same way. The table shows at which confidence level the coefficient is statistically different from 0:</p>
 <table class="caption-top">
 <thead>
 <tr class="header">
@@ -394,22 +394,22 @@
 <tbody>
 <tr class="odd">
 <td><code>*</code></td>
-<td>p &lt; 0.05</td>
-<td>p &lt; 0.1</td>
+<td>95%</td>
+<td>90%</td>
 </tr>
 <tr class="even">
 <td><code>**</code></td>
-<td>p &lt; 0.01</td>
-<td>p &lt; 0.05</td>
+<td>99%</td>
+<td>95%</td>
 </tr>
 <tr class="odd">
 <td><code>***</code></td>
-<td>p &lt; 0.001</td>
-<td>p &lt; 0.01</td>
+<td>99.9%</td>
+<td>99%</td>
 </tr>
 </tbody>
 </table>
-<p>One star in a stargazer table is therefore not enough for significance at the 5 percent level. The limits are printed below each table.</p>
+<p>One star in a stargazer table is therefore not enough for statistical significance at the 95% confidence level. In the line below the stargazer table, p&lt;0.1, p&lt;0.05 and p&lt;0.01 stand for the 90%, 95% and 99% confidence levels.</p>
 <p>stargazer also rounds to three decimals. When you need the exact number, take it from <code>summary()</code> or <code>coef()</code>.</p>
 </section>
 <section id="exercises" class="slide level2">
@@ -417,8 +417,8 @@
 <ol type="1">
 <li>Make a descriptive table for <code>population</code> and <code>share_young</code> with the mean, standard deviation and range.</li>
 <li>Draw and save a plot of turnout against the share of young people, with a regression line and axis titles.</li>
-<li>Estimate the regression of turnout on the share of young people. Interpret the slope in words. Is it significant?</li>
-<li>Which of the two models has the higher R²? What does that mean?</li>
+<li>Estimate the regression of turnout on the share of young people. Interpret the slope in words. Use the estimate and the standard error to find out whether it is statistically different from 0 at the 95% confidence level.</li>
+<li>Which of the two models has the higher R²?</li>
 <li>Make a regression table with both models and open the file under <strong>Files</strong>.</li>
 </ol>
 

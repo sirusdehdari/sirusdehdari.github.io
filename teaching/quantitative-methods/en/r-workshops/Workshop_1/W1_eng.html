@@ -233,14 +233,15 @@
 <h2>What are R and RStudio?</h2>
 <p>R is a programming language and a program for statistics. Instead of clicking in menus, you write commands, for example <code>mean(income)</code> to calculate a mean. Everything you do is therefore kept as text: you can rerun the whole analysis, find and correct a mistake, and show others exactly what you did.</p>
 <p>RStudio is the program in which you write and run R code. RStudio uses R in the background and gathers your script, output, data and plots in one window. You need to install both: first R, then RStudio.</p>
-<p>Both are free. You download R from <a href="https://cran.r-project.org">cran.r-project.org</a> and RStudio Desktop from <a href="https://posit.co/download/rstudio-desktop/">posit.co/download/rstudio-desktop</a>. Posit is the company that develops RStudio.</p>
+<p>Both are free. You download R from <a href="https://cran.r-project.org">cran.r-project.org</a> and RStudio Desktop from <a href="https://docs.posit.co/ide/user/download.html">docs.posit.co/ide/user/download.html</a>. Posit is the company that develops RStudio.</p>
+<p>The latest version of RStudio requires Windows 11 or macOS 15 or later. If you cannot install it, use R’s own program, which comes with R. See the slide <a href="#/r-without-rstudio">R without RStudio</a>.</p>
 </section>
 <section id="installing-r-and-rstudio-on-a-pc-windows" class="slide level2">
 <h2>Installing R and RStudio on a PC (Windows)</h2>
 <ol type="1">
 <li>Go to <a href="https://cran.r-project.org">cran.r-project.org</a>, click <strong>Download R for Windows</strong> and then <strong>base</strong>. Click the link <strong>Download R-4.x.x for Windows</strong> at the top of the page (the numbers show the latest version).</li>
 <li>Open the downloaded file and click through the installation. The default settings work. If the computer asks whether the program may make changes, answer yes.</li>
-<li>Go to <a href="https://posit.co/download/rstudio-desktop/">posit.co/download/rstudio-desktop</a> and click <strong>Download RStudio Desktop for Windows</strong>. Open the file and install it in the same way.</li>
+<li>Go to <a href="https://docs.posit.co/ide/user/download.html">docs.posit.co/ide/user/download.html</a> and click <strong>Download installer</strong> under <strong>Recommended for you</strong>. Open the file and install it in the same way.</li>
 <li>Start <strong>RStudio</strong> from the Start menu. You do not need to open R separately, since RStudio finds R by itself.</li>
 </ol>
 </section>
@@ -249,9 +250,52 @@
 <ol type="1">
 <li>Find out which processor your Mac has: click the Apple menu in the top left corner and choose <strong>About This Mac</strong>. If it says <strong>Apple M1</strong>, M2 or later, the computer has Apple silicon; if it says <strong>Intel</strong>, it has an Intel processor.</li>
 <li>Go to <a href="https://cran.r-project.org">cran.r-project.org</a>, click <strong>Download R for macOS</strong> and download the file that ends in <strong>arm64.pkg</strong> (Apple silicon) or <strong>x86_64.pkg</strong> (Intel). Open the file and follow the installation.</li>
-<li>Go to <a href="https://posit.co/download/rstudio-desktop/">posit.co/download/rstudio-desktop</a> and click <strong>Download RStudio Desktop for macOS</strong>. Open the dmg file and drag RStudio to the <strong>Applications</strong> folder.</li>
+<li>Go to <a href="https://docs.posit.co/ide/user/download.html">docs.posit.co/ide/user/download.html</a> and click the download button for macOS under <strong>Recommended for you</strong>. If you do not see it, use the <strong>.dmg</strong> link on the macOS row under <strong>RStudio Desktop</strong>. The same file is for both Apple silicon and Intel. Open the dmg file and drag RStudio to the <strong>Applications</strong> folder.</li>
 <li>Start RStudio from the Applications folder or from Launchpad. If macOS warns that the program was downloaded from the internet, choose <strong>Open</strong>.</li>
 </ol>
+</section>
+<section id="r-without-rstudio" class="slide level2">
+<h2>R without RStudio</h2>
+<p>R comes with a program of its own: <strong>RGui</strong> on Windows (<strong>R</strong> in the Start menu) and <strong>R.app</strong> on a Mac (<strong>R</strong> in Applications). Use it if you cannot install RStudio. The latest R works on Windows 10, macOS 14 (Apple silicon), macOS 11 (Intel) and later versions.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Windows</th>
+<th style="text-align: left;">Mac</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">New script</td>
+<td style="text-align: left;"><strong>File › New script</strong></td>
+<td style="text-align: left;"><strong>File › New Document</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Open a script</td>
+<td style="text-align: left;"><strong>File › Open script</strong></td>
+<td style="text-align: left;"><strong>File › Open Document</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Run a line or a selection</td>
+<td style="text-align: left;"><strong>Ctrl+R</strong></td>
+<td style="text-align: left;"><strong>Cmd+Return</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Change working directory</td>
+<td style="text-align: left;"><strong>File › Change dir</strong> (click in the console first)</td>
+<td style="text-align: left;"><strong>Misc › Change Working Directory</strong></td>
+</tr>
+</tbody>
+</table>
+<div style="margin-bottom: 0.5em">
+<p>Plots open in a window of their own. Files that R saves end up in the working directory. All code in the course works in the same way as in RStudio, including <code>install.packages("stargazer")</code>. If R asks for a CRAN mirror (a download server), choose <strong>0-Cloud</strong>.</p>
+</div>
 </section>
 <section id="rstudio-four-panes" class="slide level2">
 <h2>RStudio: four panes</h2>
@@ -567,9 +611,10 @@
 <p>If you want to practise on your own computer, install two free programs, in this order:</p>
 <ol type="1">
 <li><strong>R</strong> from <a href="https://cran.r-project.org/" target="_blank" rel="noopener">cran.r-project.org</a></li>
-<li><strong>RStudio Desktop</strong> from <a href="https://posit.co/download/rstudio-desktop/" target="_blank" rel="noopener">posit.co/download/rstudio-desktop</a></li>
+<li><strong>RStudio Desktop</strong> from <a href="https://docs.posit.co/ide/user/download.html" target="_blank" rel="noopener">docs.posit.co/ide/user/download.html</a></li>
 </ol>
 <div style="margin-bottom: 0.5em">
+<p>If you cannot install RStudio, R’s own program is enough. See the slide <a href="#/r-without-rstudio">R without RStudio</a>.</p>
 <p>There is a step-by-step guide in the appendix <a href="https://rstudio-education.github.io/hopr/starting.html" target="_blank" rel="noopener">Installing R and RStudio</a> of the free online book <em>Hands-On Programming with R</em>.</p>
 </div>
 </section>
@@ -580,6 +625,7 @@
 <li><strong>The page does not load, or R does not start:</strong> reload the page. Then turn off browser extensions that block ads or scripts. If that does not help, try another network or another browser.</li>
 <li><strong>Your work is saved in your browser:</strong> do not clear cookies or browsing data, and do not work in a private window.</li>
 <li><strong>To change browser or computer:</strong> press <strong>Save progress to file</strong> first. Then open the assignment in the new browser, press <strong>Continue from file</strong> on the first page and choose the file.</li>
+<li><strong>If the portal stops working altogether:</strong> the teacher changes the link on the course page to a backup version. Do the analysis in R on your own computer (RStudio or <a href="#/r-without-rstudio">R’s own program</a>), write your answers on the page, save it as a PDF and hand it in on Canvas with the files the questions ask for.</li>
 </ul>
 </section>
 <section id="if-the-portal-does-not-accept-an-answer-or-a-file" class="slide level2">
@@ -587,7 +633,7 @@
 <ul>
 <li><strong>An answer is not accepted:</strong> write the number exactly as R shows it, with the minus sign if there is one. Check that you read the right row: the slope is on the row with the variable’s name.</li>
 <li><strong>A file cannot be added:</strong> it must be ticked under <strong>Files and attachments</strong>. Each question that asks for a file needs a file of its own.</li>
-<li><strong>A box says that the portal has stopped, or the problem remains:</strong> contact the teacher. Say which assignment, level and browser it is about.</li>
+<li><strong>A box says that the portal has stopped, or the problem remains:</strong> contact the teacher. Say which assignment, question and browser it is about.</li>
 </ul>
 <div style="margin-bottom: 0.5em">
 <p>The full page is called <em>Portal help</em> and is on Canvas.</p>

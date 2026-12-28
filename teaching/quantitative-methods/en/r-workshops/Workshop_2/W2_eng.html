@@ -221,7 +221,7 @@
 <section id="today-we-will-learn-the-following" class="slide level2">
 <h2>Today we will learn the following</h2>
 <ul>
-<li>Choose a measure of central tendency based on the variable’s level of measurement, and calculate it in R</li>
+<li>Calculate the mean, the median, the mode and shares in R</li>
 <li>Create new variables and indicator (0/1) variables with <code>ifelse()</code></li>
 <li>Recode answers such as “No answer” to missing values</li>
 <li>Calculate shares in subgroups and make cross-tables</li>
@@ -238,42 +238,6 @@
 <span id="cb1-2"><a href="" aria-label="2"></a><span class="fu">str</span>(survey)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>str()</code> shows each variable with its type: <code>int</code> and <code>num</code> are numbers and <code>chr</code> is text. The variable <code>party</code> is text, since the parties are written with letters.</p>
 </section>
-<section id="level-of-measurement-and-central-tendency" class="slide level2">
-<h2>Level of measurement and central tendency</h2>
-<p>Which measure of central tendency fits depends on the variable’s level of measurement, that is, on what the values mean.</p>
-<table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Level of measurement</th>
-<th>Example in the data</th>
-<th>Measure</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>nominal: categories without order</td>
-<td><code>party</code>, <code>female</code></td>
-<td>mode; for a 0/1 variable the share</td>
-</tr>
-<tr class="even">
-<td>ordinal: ordered categories</td>
-<td><code>educ3</code>, <code>interest</code></td>
-<td>median (or mode)</td>
-</tr>
-<tr class="odd">
-<td>interval or ratio: numbers with equal distances</td>
-<td><code>income</code>, <code>tv_hours</code></td>
-<td>mean (or median)</td>
-</tr>
-</tbody>
-</table>
-<p>R calculates a mean of anything that is a number, even when it makes no sense, such as the mean of a party code. You have to choose the measure that fits the variable yourself.</p>
-</section>
 <section id="frequency-tables" class="slide level2">
 <h2>Frequency tables</h2>
 <p>A frequency table shows how many observations have each value. It is the first thing you do with a categorical variable.</p>
@@ -288,7 +252,7 @@
 <span id="cb3-2"><a href="" aria-label="2"></a><span class="fu">median</span>(survey<span class="sc">$</span>educ3)</span>
 <span id="cb3-3"><a href="" aria-label="3"></a><span class="fu">mean</span>(survey<span class="sc">$</span>income, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb3-4"><a href="" aria-label="4"></a><span class="fu">median</span>(survey<span class="sc">$</span>income, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The mean is the sum divided by the number of values. The median is the middle value when all values are sorted by size, and it is less affected by a few very large or very small values.</p>
+<p>R calculates a mean of anything that is a number, even when it makes no sense, so you have to choose the measure that fits the variable yourself (lecture 1).</p>
 <p>Income is missing for 20 people, so <code>na.rm = TRUE</code> is needed there. The median of <code>educ3</code> is 2, which means that at least half of the respondents have medium education or lower.</p>
 </section>
 <section id="the-mode" class="slide level2">
@@ -419,7 +383,6 @@
 <span id="cb14-2"><a href="" aria-label="2"></a>              <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb14-3"><a href="" aria-label="3"></a><span class="fu">round</span>(tab, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The rows are the first variable in <code>list()</code> and the columns the second. Each cell is the share who prefer the Social Democrats in that group, for example among women with low education. <code>round(tab, 3)</code> rounds to three decimals.</p>
-<p>To see whether the two variables interact, compare the difference between women and men in each column. If it is about the same at every level of education, the effect of gender does not depend on education; if it differs clearly, it does, and that is called an interaction.</p>
 </section>
 <section id="saving-a-table-with-stargazer" class="slide level2">
 <h2>Saving a table with stargazer</h2>
@@ -469,14 +432,7 @@
 <span id="cb21-4"><a href="" aria-label="4"></a><span class="fu">c</span>(p <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se, p <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se)</span>
 <span id="cb21-5"><a href="" aria-label="5"></a><span class="fu">mean</span>(survey22<span class="sc">$</span>socdem)           <span class="co"># the share in the whole dataset</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In the sample the share is 0.27, and the interval goes from 0.10 to 0.44. The share in the whole dataset, 0.33, lies within the interval. Draw the sample again with a larger share of the rows and see how the interval gets narrower.</p>
-</section>
-<section id="the-interval-is-an-approximation" class="slide level2">
-<h2>The interval is an approximation</h2>
-<p>The number 1.96 is an approximation of the critical t value, and it works well when the sample is large. For a given sample size you get the exact critical value with <code>qt()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="" aria-label="1"></a><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>)      <span class="co"># 2.06 with 26 respondents</span></span>
-<span id="cb22-2"><a href="" aria-label="2"></a><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="dv">1000</span> <span class="sc">-</span> <span class="dv">1</span>)   <span class="co"># 1.96 with 1,000 respondents</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>0.975</code> leaves 2.5 percent in each tail, which together makes 5 percent, and <code>df</code> is the degrees of freedom, the number of observations minus 1. The course uses 1.96.</p>
-<p>With a small sample and a share close to 0, the lower limit can come out below 0. A share cannot be negative: the formula works poorly when few people in the sample have the value 1.</p>
+<p>With a small sample and a share close to 0, the lower limit can come out below 0, even though a share cannot be negative.</p>
 </section>
 <section id="exercises" class="slide level2">
 <h2>Exercises</h2>

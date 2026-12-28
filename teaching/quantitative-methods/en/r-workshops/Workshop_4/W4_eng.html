@@ -224,7 +224,7 @@
 <li>Reverse a scale and check the recoding</li>
 <li>Interpret a regression where the dependent variable is 0 or 1</li>
 <li>Estimate a multiple regression with several independent variables</li>
-<li>Compare a coefficient across models and reason about why it changes</li>
+<li>Compare a coefficient across models</li>
 <li>Make a table with several models side by side</li>
 <li>You need all of this for assignment 3</li>
 </ul>
@@ -270,50 +270,32 @@
 <p>You add more independent variables with <code>+</code>:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(demonstrated <span class="sc">~</span> tv_hours <span class="sc">+</span> interest_re, <span class="at">data =</span> survey)</span>
 <span id="cb6-2"><a href="" aria-label="2"></a><span class="fu">summary</span>(m2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The coefficient for <code>tv_hours</code> in <code>m2</code> is the association between watching TV and taking part in demonstrations <strong>when political interest is held constant</strong>. The comparison is thus made between people with the same interest. The coefficient for <code>interest_re</code> is interpreted in the same way, with TV watching held constant.</p>
+<p>Each coefficient is now interpreted with the other variables held constant (lecture 3).</p>
 </section>
 <section id="comparing-the-coefficient-across-models" class="slide level2">
 <h2>Comparing the coefficient across models</h2>
 <p>What is interesting is often how the coefficient of the main variable changes when a control variable is added:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a><span class="fu">coef</span>(m1)[[<span class="st">"tv_hours"</span>]]</span>
 <span id="cb7-2"><a href="" aria-label="2"></a><span class="fu">coef</span>(m2)[[<span class="st">"tv_hours"</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The coefficient falls from 0.030 to 0.019 when political interest is held constant. Part of the bivariate association was thus due to the fact that people with more political interest, in these fictional data, both watch more TV and demonstrate more often.</p>
-</section>
-<section id="what-role-does-the-control-variable-have" class="slide level2">
-<h2>What role does the control variable have?</h2>
-<ul>
-<li>If the control variable affects <strong>both</strong> x and y, it is a confounder. Part of the bivariate association was then bias, and the coefficient changes when you control for it.</li>
-<li>If the control variable is itself affected by x and then affects y, it is a mediator. Controlling for it then removes part of the real effect of x.</li>
-<li>If the variable affects y but is not related to x, the coefficient for x barely changes. The estimate can, however, become more precise, with a smaller standard error.</li>
-<li>Which role a variable has is decided by theory and knowledge of the subject, not by R.</li>
-</ul>
-</section>
-<section id="when-the-influence-goes-both-ways" class="slide level2">
-<h2>When the influence goes both ways</h2>
-<p>Sometimes the control variable is both a confounder and a mediator. Suppose you study whether union membership affects voting, and want to control for political engagement:</p>
-<ul>
-<li>engaged people may be more likely to join a union (engagement is a confounder)</li>
-<li>membership may also make people more engaged (engagement is a mediator)</li>
-</ul>
-<p>Without the control, the coefficient may include bias. With the control, part of the real effect may be removed. Neither model gives the whole answer, so show both and say what each one can and cannot tell you.</p>
-<p>It helps to think about time: a variable that was decided before x cannot be a mediator.</p>
+<p>The coefficient falls from 0.030 to 0.019 when political interest is held constant.</p>
 </section>
 <section id="a-table-with-several-models" class="slide level2">
 <h2>A table with several models</h2>
 <p>Put the models in the order you want to compare them: the bivariate model first, then with one control, then with another.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a>m3 <span class="ot">&lt;-</span> <span class="fu">lm</span>(demonstrated <span class="sc">~</span> tv_hours <span class="sc">+</span> interest_re <span class="sc">+</span> female, <span class="at">data =</span> survey)</span>
 <span id="cb8-2"><a href="" aria-label="2"></a><span class="fu">library</span>(stargazer)</span>
-<span id="cb8-3"><a href="" aria-label="3"></a><span class="fu">stargazer</span>(m1, m2, m3, <span class="at">type =</span> <span class="st">"text"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-3"><a href="" aria-label="3"></a><span class="fu">stargazer</span>(m1, m2, m3, <span class="at">type =</span> <span class="st">"text"</span>, <span class="at">omit.stat =</span> <span class="fu">c</span>(<span class="st">"f"</span>, <span class="st">"ser"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Read the table row by row: the row for <code>tv_hours</code> shows the coefficient in each model side by side. The coefficient is almost the same in <code>m2</code> and <code>m3</code>, so gender barely changes the association. At the bottom are the number of observations and R² for each model. If you save several tables, give each its own file name: R replaces an existing file without asking.</p>
 </section>
 <section id="readable-names-in-the-table" class="slide level2">
 <h2>Readable names in the table</h2>
 <p>Variable names such as <code>interest_re</code> are hard for others to read. Give the variables and the dependent variable readable names when you save the table:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-label="1"></a><span class="fu">stargazer</span>(m1, m2, m3, <span class="at">type =</span> <span class="st">"html"</span>, <span class="at">out =</span> <span class="st">"models.html"</span>,</span>
-<span id="cb9-2"><a href="" aria-label="2"></a>          <span class="at">covariate.labels =</span> <span class="fu">c</span>(<span class="st">"TV watching (hours/week)"</span>,</span>
-<span id="cb9-3"><a href="" aria-label="3"></a>                               <span class="st">"Political interest"</span>, <span class="st">"Woman"</span>),</span>
-<span id="cb9-4"><a href="" aria-label="4"></a>          <span class="at">dep.var.labels =</span> <span class="st">"Has demonstrated"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The names in <code>covariate.labels</code> must be in the same order as the variables in the table. <strong>In the assignment</strong>, choose <strong>Add</strong> (<strong>Lägg till</strong> in the Swedish assignment) when it asks whether the file should be added to your submission. <strong>In your own work</strong>, open the HTML file in a web browser and copy the table into Word.</p>
+<span id="cb9-2"><a href="" aria-label="2"></a>          <span class="at">omit.stat =</span> <span class="fu">c</span>(<span class="st">"f"</span>, <span class="st">"ser"</span>),</span>
+<span id="cb9-3"><a href="" aria-label="3"></a>          <span class="at">covariate.labels =</span> <span class="fu">c</span>(<span class="st">"TV watching (hours/week)"</span>,</span>
+<span id="cb9-4"><a href="" aria-label="4"></a>                               <span class="st">"Political interest"</span>, <span class="st">"Woman"</span>),</span>
+<span id="cb9-5"><a href="" aria-label="5"></a>          <span class="at">dep.var.labels =</span> <span class="st">"Has demonstrated"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The names in <code>covariate.labels</code> must be in the same order as the variables in the table. R also prints the table’s HTML code in the console. That is as it should be: the table is in the file. <strong>In the assignment</strong>, choose <strong>Add</strong> (<strong>Lägg till</strong> in the Swedish assignment) when it asks whether the file should be added to your submission. <strong>In your own work</strong>, open the HTML file in a web browser and copy the table into Word.</p>
 </section>
 <section id="a-script-from-start-to-finish" class="slide level2">
 <h2>A script from start to finish</h2>
@@ -329,7 +311,11 @@
 <span id="cb10-9"><a href="" aria-label="9"></a>m3 <span class="ot">&lt;-</span> <span class="fu">lm</span>(demonstrated <span class="sc">~</span> tv_hours <span class="sc">+</span> interest_re <span class="sc">+</span> female, <span class="at">data =</span> survey)</span>
 <span id="cb10-10"><a href="" aria-label="10"></a><span class="co"># 4. Table</span></span>
 <span id="cb10-11"><a href="" aria-label="11"></a><span class="fu">library</span>(stargazer)</span>
-<span id="cb10-12"><a href="" aria-label="12"></a><span class="fu">stargazer</span>(m1, m2, m3, <span class="at">type =</span> <span class="st">"html"</span>, <span class="at">out =</span> <span class="st">"models.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-12"><a href="" aria-label="12"></a><span class="fu">stargazer</span>(m1, m2, m3, <span class="at">type =</span> <span class="st">"html"</span>, <span class="at">out =</span> <span class="st">"models.html"</span>,</span>
+<span id="cb10-13"><a href="" aria-label="13"></a>          <span class="at">omit.stat =</span> <span class="fu">c</span>(<span class="st">"f"</span>, <span class="st">"ser"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div style="margin-bottom: 0.5em">
+<p>R also prints the table’s HTML code in the console. That is as it should be: the table is in the file.</p>
+</div>
 </section>
 <section id="exercises" class="slide level2">
 <h2>Exercises</h2>
