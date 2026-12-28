@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-store="ab-backup:assignment-2-en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bivariate regression</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4f1;color:#1c1c1c;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:820px;margin:0 auto;padding:28px 32px 60px;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-top:14px;border-top:1px solid #d0d0ca}
+h3{font-size:1.08rem;margin:22px 0 8px}
+h4{font-size:1rem;margin:18px 0 6px}
+p{margin:0 0 12px}
+.badge{color:#555;margin:0 0 8px}
+.version{font-style:italic;color:#444}
+.box{border:1px solid #9aa7b8;background:#eef3f9;border-radius:6px;padding:14px 18px;margin:16px 0}
+.box p:last-child{margin-bottom:0}
+.warn{border-color:#b3261e;background:#fdecea;font-weight:600}
+.hint{color:#555;font-size:.92rem;margin:0 0 8px}
+.aside{border-left:3px solid #c9c9c2;padding-left:14px;font-style:italic}
+button{font:inherit;padding:9px 18px;border:1px solid #1d4f91;border-radius:6px;background:#1d4f91;color:#fff;cursor:pointer}
+pre{background:#f4f4f1;border:1px solid #deded8;border-radius:4px;padding:10px 12px;margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem}
+code{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace;font-size:.92em}
+img{max-width:100%;height:auto}
+.table{overflow-x:auto;margin:0 0 14px}
+table{border-collapse:collapse;max-width:100%;font-size:.9rem;border-top:1px solid #000;border-bottom:1px solid #000}
+th,td{padding:4px 10px 4px 4px;text-align:left;vertical-align:top}
+thead tr:last-child th{border-bottom:1px solid #000}
+td.span,th.span{text-align:center}
+.codebook td{border-top:1px solid #e3e3de}
+.q{margin:20px 0;padding:14px 16px;border:1px solid #d5d5cf;border-radius:6px}
+.q-head{margin:0 0 8px}
+.q-num{display:block;font-weight:700}
+.q-head p:last-child{margin-bottom:0}
+.field{margin:8px 0}
+.field>label,.field>.label{display:block;margin-bottom:3px}
+input[type=text],textarea,select{font:inherit;max-width:100%;padding:7px 9px;border:1px solid #8a8a84;border-radius:4px;background:#fff;color:inherit}
+input[type=text]{width:320px}
+.name input[type=text]{width:100%}
+textarea{display:block;width:100%;min-height:5em;resize:vertical;overflow:hidden}
+textarea.code{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace;font-size:.88rem}
+.choices{list-style:none;margin:6px 0 0;padding:0}
+.choices li{margin:4px 0}
+.choices label{display:flex;gap:9px;align-items:baseline;cursor:pointer}
+.gap input[type=text]{width:150px}
+.printed{display:none}
+[hidden]{display:none!important}
+@page{size:A4;margin:16mm 15mm}
+@media print{
+body{background:none;font-size:10.5pt;line-height:1.4}
+main{max-width:none;margin:0;padding:0}
+.no-print{display:none!important}
+h1{font-size:16pt}h2{font-size:13pt;margin-top:18pt}h3{font-size:11.5pt}
+h2,h3,h4,.q-head{break-after:avoid}
+.q{break-inside:avoid;border:0;border-radius:0;padding:0;margin:10pt 0 14pt}
+.field>label,.field>.label{break-after:avoid}
+p,.printed{orphans:3;widows:3}
+pre,tr,img{break-inside:avoid}
+a{color:inherit;text-decoration:none}
+.table{overflow:visible}
+table{font-size:8.5pt;width:auto}
+table.wide{font-size:6.5pt}
+th,td{padding:2pt 6pt 2pt 2pt;overflow-wrap:break-word}
+.scripts input[type=text],.scripts textarea,.scripts select{display:none}
+.scripts .printed{display:block;border:1px solid #777;padding:4pt 6pt;min-height:18pt;white-space:pre-wrap;overflow-wrap:anywhere}
+.scripts .printed.large{min-height:60pt}
+.scripts .printed.code{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace;font-size:8.5pt}
+.scripts .gap .printed{display:inline-block;min-width:60pt;min-height:0;padding:0 4pt}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Bivariate regression</h1>
+<p class="badge">Assignment 2</p>
+<div class="box warn not-saved no-print" role="alert"><p>The browser cannot save what you write here. Your answers are lost if you close the tab or reload the page. Print the document or save it as a PDF before you close the tab.</p></div>
+<div class="box no-print"><p>This is a backup version of the assignment. Use it only if the assignment portal does not work. Do the analysis in R on your own computer, write your answers directly in this document, and then print it as a PDF (Print, then Save as PDF). Hand in the PDF together with the files the questions ask for.</p></div>
+<p class="hint saved no-print" hidden>What you write is saved in this browser on this computer. Print the document or save it as a PDF before you close the tab.</p>
+<p class="no-print"><button type="button" data-print>Print or save as PDF</button></p>
+<div class="name"><div class="field"><label for="f-student-name">Your name (first and last name)</label><input type="text" id="f-student-name" data-field="student-name" autocomplete="off"><div class="printed" aria-hidden="true"></div></div></div>
+<p class="version">Backup version: the questions, the variables and the data are the same for every student.</p>
+<p>Both researchers and students are often interested in the relationship between two variables. Are economically unequal countries less likely to be democratic? Do people with higher income or education participate more in politics? Do women experience more discrimination in the labour market than men? In this assignment you work with questions of the general form &quot;is there a relationship between <em>X</em> and <em>Y</em>?&quot;. The idea is that you get used to interpreting results from bivariate regression analysis and learn how to carry out and interpret such analyses in R.</p><p>The assignment has two parts, each with its own dataset. Both datasets are simulated. Begin each part by loading the data in R.</p>
+<h2>How to load the data</h2>
+<p>The data is in the files below. Click a file to download it. Save the files in the same folder as your R script and make that folder the working directory (in RStudio: <strong>Session › Set Working Directory › To Source File Location</strong>). Then load the data with one of the lines below.</p>
+<ul><li><a href="data1.RData" download>data1.RData</a></li><li><a href="data1.csv" download>data1.csv</a></li><li><a href="data2.RData" download>data2.RData</a></li><li><a href="data2.csv" download>data2.csv</a></li></ul>
+<pre><code>load(&quot;data1.RData&quot;)
+data1 &lt;- read.csv(&quot;data1.csv&quot;)
+
+load(&quot;data2.RData&quot;)
+data2 &lt;- read.csv(&quot;data2.csv&quot;)</code></pre>
+<p class="hint">Prefer the .RData file: with read.csv() categorical variables become plain text.</p>
+<h2>Codebook</h2>
+<h3>Part 1 (data1)</h3>
+<p>Simulated data on 192 countries. The dataset is called <code>data1</code> in R. <code>NA</code> means that the value is missing.</p>
+<div class="table"><table class="codebook"><thead><tr><th>Variable</th><th>Description</th></tr></thead><tbody><tr><td>country_id</td><td>The country&#39;s serial number, 1–192</td></tr><tr><td>democracy</td><td>Democracy, scale 0–10 (0 = least democratic, 10 = most democratic)</td></tr><tr><td>edu_spending</td><td>Education spending: the government&#39;s total spending on education as a percentage of GDP (missing for some countries)</td></tr><tr><td>electricity</td><td>Access to electricity: share (%) of the population</td></tr><tr><td>sanitation</td><td>Basic sanitation: share (%) of the population using safely managed sanitation services</td></tr><tr><td>co2</td><td>CO2 emissions, metric tons per capita (missing for a few countries)</td></tr></tbody></table></div>
+<h3>Part 2 (data2)</h3>
+<p>Simulated data on 7,000 municipalities in a European country. The dataset is called <code>data2</code> in R. <code>NA</code> means that the value is missing.</p>
+<div class="table"><table class="codebook"><thead><tr><th>Variable</th><th>Description</th></tr></thead><tbody><tr><td>municipality_ID</td><td>The municipality&#39;s serial number, 1–7,000 (random)</td></tr><tr><td>population</td><td>Total population</td></tr><tr><td>men</td><td>Number of men</td></tr><tr><td>women</td><td>Number of women</td></tr><tr><td>employed</td><td>Number of employed people</td></tr><tr><td>outmigrants</td><td>Number of out-migrants (people who moved out of the municipality)</td></tr><tr><td>share_rrp</td><td>The radical right populist party&#39;s vote share (%) in the most recent national election</td></tr></tbody></table></div>
+<h2>1. Part 1: Democracy and public goods</h2>
+<p>The relationship between democracy and the provision of public goods has long interested social scientists. A common hypothesis is that non-democratic rule goes together with a low provision of public goods. You will examine this with bivariate regression on data on 192 countries, of the same kind as data from international databases (the World Bank and the WHO).</p>
+<p>The independent variable <strong>Democracy</strong> (<code>democracy</code>) is measured on a scale from 0 to 10, where 0 is least democratic and 10 is most democratic. There are four measures of the provision of public goods, and each of them is used as the dependent variable in a bivariate regression of its own:</p><ul><li><strong>Education spending</strong> (<code>edu_spending</code>): the government&#39;s total spending on education as a percentage of GDP.</li><li><strong>Access to electricity</strong> (<code>electricity</code>): the share of the population with access to electricity.</li><li><strong>Basic sanitation</strong> (<code>sanitation</code>): the share of the population using safely managed sanitation services (toilets and latrines).</li><li><strong>CO2 emissions</strong> (<code>co2</code>): metric tons per capita.</li></ul><p>For some countries, data on education spending and CO2 emissions are missing (<code>NA</code>).</p>
+<h2>2. Part 1: Estimate and interpret the models</h2>
+<p>Here you test the hypothesis that non-democratic rule goes together with a low provision of public goods. A bivariate regression describes the relationship between two variables with a straight line: the slope coefficient shows how much the dependent variable is expected to increase or decrease when the independent variable increases by one unit. Public goods are measured in four ways here, and you therefore run four regressions.</p><p>Estimate four bivariate regression models in R, one for each dependent variable, all with <strong>Democracy</strong> (<code>democracy</code>) as the independent variable. You decide yourself what to call the models.</p>
+<div class="aside"><p>Hint: you estimate a bivariate regression with <code>lm()</code>. The dependent variable goes to the left of <code>~</code> and the independent variable to the right, and after <code>data =</code> comes the name of the dataset. If you save the model under a name, you can then show the results with <code>summary()</code>. If the dataset is called <code>schools</code> and you examine the relationship between class size and grades, it looks like this:</p><pre><code>model1 &lt;- lm(grade ~ class_size, data = schools)
+summary(model1)</code></pre><p>The same thing is shown in R Workshop 3, on the slide &quot;Bivariate regression&quot;.</p></div>
+<p>Estimate each model on the whole of <code>data1</code>. Do not remove countries with missing values beforehand (for example with <code>na.omit()</code>): <code>lm()</code> itself skips the countries that have a missing value in the variables of that particular model.</p><p>R distinguishes between upper-case and lower-case letters: the variable for CO2 emissions is called <code>co2</code>.</p><p>Give the estimated slope coefficient for Democracy from your own output. You can read it from <code>lm()</code>, <code>summary()</code> or <code>coef()</code>; all three work equally well. Enter the numbers as R shows them, without rounding them yourself. At least four digits are needed (leading zeros do not count: 0.0123 has three digits). If <code>lm()</code> shows only three digits, for example 0.463, the fourth is a zero, and then you enter the number as it stands.</p><p>Keep the output from <code>summary()</code>; you need the standard errors in the interpretation question further down.</p>
+<div class="q"><div class="q-head" id="q-b-edu"><span class="q-num">Question 2.1</span><p>Estimate the model with education spending (<code>edu_spending</code>) as the dependent variable and Democracy as the independent variable. What slope coefficient do you get for Democracy?</p></div><div class="field"><input type="text" id="f-b-edu" data-field="b-edu" autocomplete="off" aria-labelledby="q-b-edu" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-b-el"><span class="q-num">Question 2.2</span><p>Estimate the model with access to electricity (<code>electricity</code>) as the dependent variable and Democracy as the independent variable. What slope coefficient do you get for Democracy?</p></div><div class="field"><input type="text" id="f-b-el" data-field="b-el" autocomplete="off" aria-labelledby="q-b-el" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-b-san"><span class="q-num">Question 2.3</span><p>Estimate the model with basic sanitation (<code>sanitation</code>) as the dependent variable and Democracy as the independent variable. What slope coefficient do you get for Democracy?</p></div><div class="field"><input type="text" id="f-b-san" data-field="b-san" autocomplete="off" aria-labelledby="q-b-san" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-b-co2"><span class="q-num">Question 2.4</span><p>Estimate the model with CO2 emissions (<code>co2</code>) as the dependent variable and Democracy as the independent variable. What slope coefficient do you get for Democracy?</p></div><div class="field"><input type="text" id="f-b-co2" data-field="b-co2" autocomplete="off" aria-labelledby="q-b-co2" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<h3>Interpretation and conclusion</h3>
+<p>The hypothesis is about the provision of public goods: non-democratic rule is assumed to go together with a low provision. Does your analysis support the hypothesis? Base your answer on your own estimates, and think about what each of the four variables says about the provision of public goods.</p>
+<div class="q"><div class="q-head" id="q-t1-tolkning"><span class="q-num">Question 2.5</span><p>How should the four slope coefficients (<em>b</em>) for Democracy be interpreted? For each of the four dependent variables, describe what one step up on the democracy scale means. Are the relationships between democracy and the four measures statistically different from 0? Justify your answer with the standard errors of the coefficients and with confidence intervals that you calculate from your own output.</p></div><div class="field"><textarea id="f-t1-tolkning" data-field="t1-tolkning" autocomplete="off" aria-labelledby="q-t1-tolkning" rows="10"></textarea><div class="printed large" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-t1-slutsats"><span class="q-num">Question 2.6</span><p>What conclusion can you draw about the relationship between democracy and the provision of public goods, based on your answers above?</p></div><div class="field"><textarea id="f-t1-slutsats" data-field="t1-slutsats" autocomplete="off" aria-labelledby="q-t1-slutsats" rows="10"></textarea><div class="printed large" aria-hidden="true"></div></div></div>
+<h2>3. Part 2: Radical right populism</h2>
+<p>In recent years, social scientists have put much effort into explaining the growing support for populist radical right parties in Europe and North America. At first the literature focused on explanatory factors such as immigration, but also on political institutions such as the electoral system. More recently, many researchers have argued that such factors are not enough to understand the success of radical right parties. Instead, according to these researchers, radical right populism should be seen as a reaction against the globalisation and urbanisation that have marked recent decades in Western Europe and North America.</p>
+<p>Researchers in this newer literature have therefore put forward the hypothesis that voter support for radical right populists is higher in geographical areas that experience economic decline and out-migration. Some have also argued that globalisation and urbanisation have led to an uneven balance between women and men in some areas. Since women are less likely to vote for radical right populists, one can assume that parties of this kind have lower support in areas with a larger share of women.</p>
+<p>You will examine some of these newer explanations by applying regression analysis to data on the municipalities of a European country. The data are <strong>simulated</strong>, but they follow the patterns in a real country. The dependent variable is the vote share (in percent) of a radical right populist party in the most recent national election in each municipality (<code>share_rrp</code>). You will study the relationship between the vote share and three independent variables:</p><ol><li>the total number of out-migrants as a share (in percent) of the total population (<code>share_outmigration</code>),</li><li>the share (in percent) of women in the total population (<code>share_women</code>) and</li><li>the share (in percent) of employed people in the total population (<code>share_employed</code>).</li></ol>
+<h2>4. Part 2: Create the shares</h2>
+<p>Here you create the three independent variables. The data only contain the total number of out-migrants, women and employed people in each municipality. The municipalities differ a great deal in size: the largest have hundreds of thousands of inhabitants, the smallest only a few thousand. To be able to compare the municipalities, you therefore convert the numbers into shares of the population.</p><p>Create the three shares in percent, as new variables in <code>data2</code> with exactly these names:</p><ul><li><code>share_outmigration</code>: the share of out-migrants</li><li><code>share_women</code>: the share of women</li><li><code>share_employed</code>: the share of employed people</li></ul><p>You find the names of the variables with the numbers in the <strong>Codebook</strong>.</p>
+<div class="aside"><p>Hint: a share in percent is 100 times the number, divided by the total. Write the name of the dataset and <code>$</code> in front of each variable, also in front of the new one, and it ends up as a new column in the dataset. If the dataset is called <code>schools</code> and has the variables <code>qualified</code> (number of qualified teachers) and <code>teachers</code> (number of teachers), it looks like this:</p><pre><code>schools$share_qualified &lt;- 100 * schools$qualified / schools$teachers</code></pre><p>The same thing is shown in R Workshop 3, on the slide &quot;Shares in percent from counts&quot;.</p></div>
+<h2>5. Part 2: Descriptive table</h2>
+<p>Before you examine the relationships, you need to know what the variables look like. Reading 7,000 municipalities one by one is not very useful, and you therefore summarise them with descriptive statistics: the mean is a measure of central tendency, and the standard deviation and the range are measures of spread. The measures also help you judge whether a relationship is large or small when you interpret the regressions in the last question.</p><p>Create a table with the mean, the standard deviation and the range (the largest minus the smallest value) of the four variables <code>share_rrp</code>, <code>share_outmigration</code>, <code>share_women</code> and <code>share_employed</code>. Save the table in an object called <code>table1</code>, with <strong>one row per variable</strong> (a data.frame or a matrix).</p>
+<p>One way is to first put the four variables in a data.frame of their own and then use <code>sapply()</code> with <code>mean</code>, <code>sd</code> and a function of your own for the range, for example <code>function(x) max(x) - min(x)</code>. Then put the three results side by side with <code>data.frame()</code>, and each variable gets a row of its own.</p><p>The steps are shown in R Workshop 3, on the slides &quot;The same function on every column&quot;, &quot;A small function of your own&quot; and &quot;Building a table&quot;.</p>
+<div class="q"><div class="q-head" id="q-b-check"><span class="q-num">Question 5.1</span><p>There is a table called <code>table1</code>, and it contains the mean, the standard deviation and the range of the four variables</p></div><p class="hint no-print">Do this in R and paste the code and its output into the box.</p><div class="field"><label for="f-b-check">Code and output:</label><textarea id="f-b-check" data-field="b-check" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<p>Read the values from your table and enter them as R shows them, with at least four digits. You can also calculate a value separately, for example with <code>mean()</code> or <code>sd()</code>. Do not round the table before you read from it, because then there may be too few digits:</p>
+<div class="q"><div class="q-head" id="q-b-rrp-mean"><span class="q-num">Question 5.2</span><p>The mean of <code>share_rrp</code>:</p></div><div class="field"><input type="text" id="f-b-rrp-mean" data-field="b-rrp-mean" autocomplete="off" aria-labelledby="q-b-rrp-mean" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-b-rrp-sd"><span class="q-num">Question 5.3</span><p>The standard deviation of <code>share_rrp</code>:</p></div><div class="field"><input type="text" id="f-b-rrp-sd" data-field="b-rrp-sd" autocomplete="off" aria-labelledby="q-b-rrp-sd" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-b-women-mean"><span class="q-num">Question 5.4</span><p>The mean of <code>share_women</code>:</p></div><div class="field"><input type="text" id="f-b-women-mean" data-field="b-women-mean" autocomplete="off" aria-labelledby="q-b-women-mean" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-b-emp-range"><span class="q-num">Question 5.5</span><p>The range of <code>share_employed</code>:</p></div><div class="field"><input type="text" id="f-b-emp-range" data-field="b-emp-range" autocomplete="off" aria-labelledby="q-b-emp-range" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<p>Then save the table as a <strong>separate file</strong> called <code>table1.html</code>. The package <code>stargazer</code> is installed.</p>
+<div class="aside"><p>Hint: <code>stargazer()</code> can also save a table that you have built yourself. Then write <code>summary = FALSE</code>, and the table is saved as it is. Without that addition, stargazer calculates a summary of the table and saves that instead. With <code>type = &quot;html&quot;</code> and <code>out</code> you get a file with the name you give. If the table is called <code>my_table</code>, it looks like this:</p><pre><code>library(stargazer)
+stargazer(my_table, type = &quot;html&quot;, summary = FALSE,
+          out = &quot;description.html&quot;)</code></pre><p>R also prints the table&#39;s HTML code in the console. That is as it should be: the table is in the file.</p><p>The same thing is shown in R Workshop 3, on the slide &quot;Saving the table&quot;.</p></div>
+<div class="q"><div class="q-head" id="q-b-file"><span class="q-num">Question 5.6</span><p>Descriptive table (add the file to the submission)</p></div><p>Hand in the file (the descriptive table) together with the PDF in the learning platform.</p><div class="field"><label for="f-b-file">Name of the file:</label><input type="text" id="f-b-file" data-field="b-file" autocomplete="off"><div class="printed" aria-hidden="true"></div></div></div>
+<h2>6. Part 2: Scatter plots</h2>
+<p>Now you look at the relationships in plots. In a scatter plot each municipality is a point, and the regression line shows whether the relationship is positive or negative. You also see how close to the line the points are, that is, how well the line fits the data.</p><p>Create three scatter plots with regression lines, one for each independent variable, that show its relationship with <code>share_rrp</code>. Remember to always have the dependent variable (<code>share_rrp</code>) on the y-axis.</p><p>Save the plots as image files with exactly these names: <code>plot_outmigration.png</code>, <code>plot_women.png</code> and <code>plot_employed.png</code>.</p>
+<div class="aside"><p>Hint: each plot is saved in four steps, with one line for each step:</p><ul><li><code>png()</code> opens an image file with the name you give.</li><li><code>plot()</code> draws the points. The variable to the left of <code>~</code> ends up on the y-axis.</li><li><code>abline()</code> adds a line to the plot. If you write a regression with <code>lm()</code> inside it, the line is the regression line.</li><li><code>dev.off()</code> closes the file. Only then is the image finished.</li></ul><p>If the dataset is called <code>schools</code> and the plot should show the relationship between class size and grades, it looks like this:</p><pre><code>png(&quot;plot_class_size.png&quot;)
+plot(grade ~ class_size, data = schools)
+abline(lm(grade ~ class_size, data = schools))
+dev.off()</code></pre><p>The steps are shown in R Workshop 3, on the slides &quot;Scatter plot&quot;, &quot;Regression line and axis titles&quot; and &quot;Saving the plot as an image&quot;.</p></div>
+<div class="q"><div class="q-head" id="q-c-out"><span class="q-num">Question 6.1</span><p><code>plot_outmigration.png</code> is saved</p></div><p class="hint no-print">Do this in R and paste the code and its output into the box.</p><div class="field"><label for="f-c-out">Code and output:</label><textarea id="f-c-out" data-field="c-out" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-c-women"><span class="q-num">Question 6.2</span><p><code>plot_women.png</code> is saved</p></div><p class="hint no-print">Do this in R and paste the code and its output into the box.</p><div class="field"><label for="f-c-women">Code and output:</label><textarea id="f-c-women" data-field="c-women" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-c-emp"><span class="q-num">Question 6.3</span><p><code>plot_employed.png</code> is saved</p></div><p class="hint no-print">Do this in R and paste the code and its output into the box.</p><div class="field"><label for="f-c-emp">Code and output:</label><textarea id="f-c-emp" data-field="c-emp" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-c-file1"><span class="q-num">Question 6.4</span><p>First plot (add the file to the submission)</p></div><p>Hand in the file (the first plot) together with the PDF in the learning platform.</p><div class="field"><label for="f-c-file1">Name of the file:</label><input type="text" id="f-c-file1" data-field="c-file1" autocomplete="off"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-c-file2"><span class="q-num">Question 6.5</span><p>Second plot (add the file to the submission)</p></div><p>Hand in the file (the second plot) together with the PDF in the learning platform.</p><div class="field"><label for="f-c-file2">Name of the file:</label><input type="text" id="f-c-file2" data-field="c-file2" autocomplete="off"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-c-file3"><span class="q-num">Question 6.6</span><p>Third plot (add the file to the submission)</p></div><p>Hand in the file (the third plot) together with the PDF in the learning platform.</p><div class="field"><label for="f-c-file3">Name of the file:</label><input type="text" id="f-c-file3" data-field="c-file3" autocomplete="off"><div class="printed" aria-hidden="true"></div></div></div>
+<h2>7. Part 2: Regressions</h2>
+<p>The plots show the direction of the relationships. The regressions tell you how strong they are: the slope coefficient shows how many percentage points the party&#39;s vote share is expected to increase or decrease when the independent variable increases by one percentage point. You also get the standard errors, which you need in the next question to decide whether the relationships are statistically different from 0.</p><p>Run three bivariate regressions with <code>share_rrp</code> as the dependent variable, one for each of the three independent variables. Save the models with exactly these names:</p><ul><li><code>m1</code>: <code>share_outmigration</code> as the independent variable</li><li><code>m2</code>: <code>share_women</code> as the independent variable</li><li><code>m3</code>: <code>share_employed</code> as the independent variable</li></ul><p>If you used the same names in part 1, the old models are overwritten, and that does not matter.</p>
+<div class="aside"><p>Hint: you save a model by writing a name and <code>&lt;-</code> in front of <code>lm()</code>. The dependent variable goes to the left of <code>~</code> and the independent variable to the right, and after <code>data =</code> comes the name of the dataset. If the dataset is called <code>schools</code> and you examine the relationship between class size and grades, it looks like this:</p><pre><code>model1 &lt;- lm(grade ~ class_size, data = schools)</code></pre><p>The same thing is shown in R Workshop 3, on the slide &quot;Bivariate regression&quot;.</p></div>
+<div class="q"><div class="q-head" id="q-r-m1"><span class="q-num">Question 7.1</span><p><code>m1</code> is a regression with <code>share_rrp</code> as the dependent variable (to the left of <code>~</code>) and <code>share_outmigration</code> as the independent variable</p></div><p class="hint no-print">Do this in R and paste the code and its output into the box.</p><div class="field"><label for="f-r-m1">Code and output:</label><textarea id="f-r-m1" data-field="r-m1" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-r-m2"><span class="q-num">Question 7.2</span><p><code>m2</code> is a regression with <code>share_rrp</code> as the dependent variable (to the left of <code>~</code>) and <code>share_women</code> as the independent variable</p></div><p class="hint no-print">Do this in R and paste the code and its output into the box.</p><div class="field"><label for="f-r-m2">Code and output:</label><textarea id="f-r-m2" data-field="r-m2" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-r-m3"><span class="q-num">Question 7.3</span><p><code>m3</code> is a regression with <code>share_rrp</code> as the dependent variable (to the left of <code>~</code>) and <code>share_employed</code> as the independent variable</p></div><p class="hint no-print">Do this in R and paste the code and its output into the box.</p><div class="field"><label for="f-r-m3">Code and output:</label><textarea id="f-r-m3" data-field="r-m3" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<p>Enter the slope coefficients from your models. You can read them from <code>lm()</code> (type the name of the model in the console, for example <code>m1</code>), <code>summary()</code> or <code>coef()</code>; all three work equally well. Enter the numbers as R shows them, without rounding them yourself, with at least four digits. If <code>lm()</code> shows only three digits, the fourth is a zero, and then you enter the number as it stands. A stargazer table shows only three decimals, and that may be too few.</p>
+<div class="q"><div class="q-head" id="q-r-b1"><span class="q-num">Question 7.4</span><p>The slope coefficient for <code>share_outmigration</code> in <code>m1</code>:</p></div><div class="field"><input type="text" id="f-r-b1" data-field="r-b1" autocomplete="off" aria-labelledby="q-r-b1" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-r-b2"><span class="q-num">Question 7.5</span><p>The slope coefficient for <code>share_women</code> in <code>m2</code>:</p></div><div class="field"><input type="text" id="f-r-b2" data-field="r-b2" autocomplete="off" aria-labelledby="q-r-b2" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-r-b3"><span class="q-num">Question 7.6</span><p>The slope coefficient for <code>share_employed</code> in <code>m3</code>:</p></div><div class="field"><input type="text" id="f-r-b3" data-field="r-b3" autocomplete="off" aria-labelledby="q-r-b3" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<p>Then present the results of the three regressions in <strong>one</strong> table, with one column for each model, and save it as a file called <code>regressions.html</code>. If you change a model afterwards, you need to save the table again.</p>
+<div class="aside"><p>Hint: <code>stargazer()</code> puts the models side by side in the order you write them. With <code>type = &quot;html&quot;</code> and <code>out</code>, the table is saved as a file with the name you give. With two models called <code>model1</code> and <code>model2</code>, it looks like this:</p><pre><code>library(stargazer)
+stargazer(model1, model2, type = &quot;html&quot;, out = &quot;my_table.html&quot;,
+          omit.stat = c(&quot;f&quot;, &quot;ser&quot;))</code></pre><p>The addition <code>omit.stat = c(&quot;f&quot;, &quot;ser&quot;)</code> leaves out two rows that are not used in this course, the F statistic and the residual standard error.</p><p>R also prints the table&#39;s HTML code in the console. That is as it should be: the table is in the file.</p><p>The same thing is shown in R Workshop 3, on the slide &quot;Regression table&quot;.</p></div>
+<p>A file of this kind is a small web page with the table. When you write a thesis later, you open the file in the browser, select the table, copy it and paste it into Word or Google Docs.</p>
+<div class="q"><div class="q-head" id="q-r-file"><span class="q-num">Question 7.7</span><p>The table with the regressions is saved as a file</p></div><p class="hint no-print">Do this in R and paste the code and its output into the box.</p><div class="field"><label for="f-r-file">Code and output:</label><textarea id="f-r-file" data-field="r-file" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-r-attached"><span class="q-num">Question 7.8</span><p>Table with the three regressions (add the file to the submission)</p></div><p>Hand in the file (the table with the regressions) together with the PDF in the learning platform.</p><div class="field"><label for="f-r-attached">Name of the file:</label><input type="text" id="f-r-attached" data-field="r-attached" autocomplete="off"><div class="printed" aria-hidden="true"></div></div></div>
+<h2>8. Part 2: Interpretation</h2>
+<p>Now you use the results to test the researchers&#39; hypotheses from the beginning of part 2: that support for radical right populists is higher in areas with economic decline and out-migration, and lower in areas with a larger share of women. You decide whether a relationship is statistically different from 0 with the coefficient, its standard error and a confidence interval. R² shows how well the regression line fits the data.</p>
+<div class="q"><div class="q-head" id="q-e-tolkning"><span class="q-num">Question 8.1</span><p>Interpret the three regression coefficients. Are the relationships statistically different from 0? Justify your answer with the standard errors of the coefficients and with confidence intervals that you calculate from your own output. Also comment on the fit of the models, using R².</p></div><div class="field"><textarea id="f-e-tolkning" data-field="e-tolkning" autocomplete="off" aria-labelledby="q-e-tolkning" rows="10"></textarea><div class="printed large" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-e-hypoteser"><span class="q-num">Question 8.2</span><p>How well do the hypotheses that researchers in the newer literature have developed about radical right populist voting hold up when they are confronted with data from this country? Discuss!</p></div><div class="field"><textarea id="f-e-hypoteser" data-field="e-hypoteser" autocomplete="off" aria-labelledby="q-e-hypoteser" rows="10"></textarea><div class="printed large" aria-hidden="true"></div></div></div>
+<div class="no-print"><h2>How to hand in</h2>
+<p>Check that your name is at the top and that you have answered every question. Print the document as a PDF with the button below. Upload the PDF, your R script and the files the questions ask for to the learning platform.</p><p class="no-print"><button type="button" data-print>Print or save as PDF</button></p></div>
+</main>
+<script>
+(function(){
+'use strict';
+var root=document.documentElement,key=root.getAttribute('data-store'),store=null;
+root.classList.add('scripts');
+function all(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));}
+function works(on){
+  all('.not-saved').forEach(function(e){e.hidden=on;});
+  all('.saved').forEach(function(e){e.hidden=!on;});
+}
+function read(){
+  try{var v=JSON.parse(store.getItem(key)||'{}');return v&&typeof v==='object'?v:{};}catch(e){return{};}
+}
+try{
+  store=window.localStorage;
+  store.setItem(key+':test','1');
+  store.removeItem(key+':test');
+}catch(e){store=null;}
+works(store!==null);
+function save(name,value){
+  if(store===null)return;
+  try{var s=read();s[name]=value;store.setItem(key,JSON.stringify(s));works(true);}catch(e){works(false);}
+}
+function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px';}
+function shown(f){return f.tagName==='SELECT'?(f.selectedIndex>0?f.options[f.selectedIndex].text:''):f.value;}
+function show(f){
+  var p=f.parentNode.querySelector('.printed');
+  if(p)p.textContent=shown(f);
+  if(f.tagName==='TEXTAREA')grow(f);
+}
+var state=store===null?{}:read();
+var fields=all('[data-field]');
+fields.forEach(function(f){
+  var name=f.getAttribute('data-field'),v=state[name];
+  if(typeof v==='string')f.value=v;
+  show(f);
+  function changed(){show(f);save(name,f.value);}
+  f.addEventListener('input',changed);
+  f.addEventListener('change',changed);
+});
+all('[data-choices]').forEach(function(list){
+  var name=list.getAttribute('data-choices'),v=state[name],boxes=all('input',list);
+  if(Array.isArray(v))boxes.forEach(function(b,i){b.checked=v.indexOf(i)>=0;});
+  list.addEventListener('change',function(){
+    var on=[];
+    boxes.forEach(function(b,i){if(b.checked)on.push(i);});
+    save(name,on);
+  });
+});
+function refresh(){fields.forEach(show);}
+window.addEventListener('resize',refresh);
+window.addEventListener('beforeprint',refresh);
+all('button[data-print]').forEach(function(b){b.addEventListener('click',function(){refresh();window.print();});});
+})();
+</script>
+</body>
+</html>
