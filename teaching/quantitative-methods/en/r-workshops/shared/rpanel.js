@@ -14,6 +14,8 @@
  * ```{.r .norun}. En kodruta som med flit ger ett fel skrivs ```{.r .fel}; den kan köras men
  * hoppas över av "Run earlier slides". All text i panelen är på engelska, som i RStudio och i
  * inlämningsspelet.
+ * Knapparna "To script" och "Copy" ligger i ett eget block längre ned, markerat med
+ * "KNAPPARNA TO SCRIPT OCH COPY". Ta bort det blocket om knapparna inte ska finnas.
  */
 (function () {
   'use strict';
@@ -1240,8 +1242,100 @@ local({
         holder.parentNode.classList.contains('code-copy-outer-scaffold') ? holder.parentNode : holder;
       scaffold.classList.add('rp-hasrun');
       scaffold.appendChild(b);
+      if (typeof addCodeTools === 'function') addCodeTools(scaffold, b, code);
     });
   }
+
+  // ===== KNAPPARNA TO SCRIPT OCH COPY: början =========================
+  // Ta bort allt fram till "slut" för att bli av med knapparna. Då visas bara Run och Quartos egen
+  // kopieringsknapp igen. Blocket med samma namn i rpanel.css kan tas bort samtidigt.
+  function addCodeTools(scaffold, runBtn, code) {
+    var copyIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.5" y="4.5" width="8" height="10" rx="1" fill="#fff" stroke="#7a8aa0"/><path d="M3.5 11.5h-1v-10h8v1" fill="none" stroke="#7a8aa0"/></svg>';
+    var doneIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.5l3.7 3.7 7.3-8" fill="none" stroke="#2f8a3c" stroke-width="2"/></svg>';
+    var failIcon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" fill="none" stroke="#c0392b" stroke-width="2"/></svg>';
+    function button(icon, label, title, done, action) {
+      var b = h('button', { type: 'button', class: 'rp-runblock', title: title });
+      var text = h('span', { 'aria-live': 'polite' }, label);
+      var timer = null;
+      b.innerHTML = icon;
+      b.appendChild(text);
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        if (ev.detail) b.blur();   // musklick: tangenterna ska styra bildspelet igen
+        Promise.resolve(action()).then(function (ok) {
+          if (!b.style.minWidth) b.style.minWidth = b.offsetWidth + 'px';
+          text.textContent = ok === false ? 'Failed' : done;
+          clearTimeout(timer);
+          timer = setTimeout(function () { text.textContent = label; }, 1400);
+        });
+      });
+      return b;
+    }
+    // Copy är bara en liten ikon. En bock visas en stund när koden har kopierats, och
+    // skärmläsare får beskedet i den osynliga rutan `said`.
+    var said = h('span', { class: 'rp-said', role: 'status' });
+    function copyButton() {
+      var b = h('button', { type: 'button', class: 'rp-runblock rp-copy' });
+      var timer = null;
+      function show(icon, name) {
+        b.innerHTML = icon;
+        b.title = name;
+        b.setAttribute('aria-label', name);
+      }
+      show(copyIcon, 'Copy code');
+      b.addEventListener('click', function (ev) {
+        ev.preventDefault();
+        if (ev.detail) b.blur();
+        Promise.resolve(copyText(codeText(code))).then(function (ok) {
+          var name = ok === false ? 'Copy failed' : 'Copied';
+          show(ok === false ? failIcon : doneIcon, name);
+          said.textContent = name;
+          clearTimeout(timer);
+          timer = setTimeout(function () { show(copyIcon, 'Copy code'); said.textContent = ''; }, 1400);
+        });
+      });
+      return b;
+    }
+    var row = h('div', { class: 'rp-btnrow' }, runBtn,
+      button(ICON.source, 'To script', 'Add to the end of the script', 'Added', function () { appendToScript(codeText(code)); }),
+      copyButton(), said);
+    // Mellanslag och Enter på en knapp ska trycka på knappen, inte byta bild.
+    row.addEventListener('keydown', function (ev) {
+      if (ev.key === ' ' || ev.key === 'Enter') ev.stopPropagation();
+    });
+    scaffold.classList.add('rp-hastools');
+    // Knapparna täcker slutet av första kodraden om den är lång. Då flyttas koden ned en rad.
+    if (codeText(code).split('\n')[0].length > 52) scaffold.classList.add('rp-longfirst');
+    scaffold.appendChild(row);
+  }
+  function appendToScript(text) {
+    if (!isOpen) setOpen(true);
+    showSourceTab(null);
+    var old = ui.ta.value.replace(/\s+$/, '');
+    var start = old ? old.length + 2 : 0;
+    ui.ta.value = (old ? old + '\n\n' : '') + text + '\n';
+    onEdit();
+    ui.ta.setSelectionRange(start, start);
+    ui.ta.scrollTop = ui.ta.scrollHeight;
+    caretIntoView();
+  }
+  function copyText(text) {
+    function fallback() {
+      var active = document.activeElement;
+      var t = h('textarea', { readonly: true, style: 'position:fixed;top:0;left:0;opacity:0' });
+      t.value = text;
+      document.body.appendChild(t);
+      t.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      t.remove();
+      if (active && active.focus) active.focus({ preventScroll: true });
+      return ok;
+    }
+    if (!navigator.clipboard || !navigator.clipboard.writeText) return fallback();
+    return navigator.clipboard.writeText(text).then(function () { return true; }, fallback);
+  }
+  // ===== KNAPPARNA TO SCRIPT OCH COPY: slut ===========================
   function rerunEarlier() {
     var R = window.Reveal;
     if (!R || !R.getSlides) return;

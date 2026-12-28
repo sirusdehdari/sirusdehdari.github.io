@@ -272,9 +272,17 @@
 </section>
 <section id="the-r-panel-on-these-pages" class="slide level2">
 <h2>The R panel on these pages</h2>
-<p>On the right of this page there is an R panel that works like RStudio. R runs directly in your web browser, so you do not need to install anything to follow along. The panel has the same parts: <strong>Script</strong>, <strong>Console</strong> and the tabs <strong>Environment</strong>, <strong>Plots</strong>, <strong>Files</strong> and <strong>Help</strong>.</p>
-<p>The code boxes on the slides have a <strong>Run</strong> button that runs the code in the console. With the copy button next to it you copy the code and can paste it into the script or into RStudio. If you have skipped slides or reloaded the page, <strong>Run earlier slides</strong> runs the code from all earlier slides. The panel is hidden with the arrows in the top right corner and shown again with the R button at the edge.</p>
-<p>You will do the assignments in an online version of R that looks and works like this panel, with a script, a Run button, a console and a list of files. What you practise here therefore works the same way in the assignments and in RStudio on your own computer.</p>
+<p>The R panel on the right works like RStudio in your browser, with nothing to install.</p>
+<ul>
+<li><strong>Run</strong> runs the code in the console</li>
+<li><strong>To script</strong> adds it to the script without running it</li>
+<li>The copy icon copies it</li>
+<li><strong>Run earlier slides</strong> catches up after a reload or skipped slides</li>
+<li>The arrows hide the panel and <strong>R</strong> shows it</li>
+</ul>
+<div style="margin-bottom: 0.5em">
+<p>The online R in the assignments works the same way.</p>
+</div>
 </section>
 <section id="script-and-console" class="slide level2">
 <h2>Script and console</h2>
@@ -363,7 +371,7 @@
 </tbody>
 </table>
 <div class="small">
-<p>The parties: S = Social Democrats, M = Moderates, SD = Sweden Democrats, V = Left Party, C = Centre Party, MP = Green Party.</p>
+<p>The parties: S = Social Democrats, M = Moderates, SD = Sweden Democrats, V = Left Party, C = Centre Party, KD = Christian Democrats, MP = Green Party, L = Liberals.</p>
 </div>
 </section>
 <section id="comments" class="slide level2">
@@ -447,8 +455,9 @@
 <span id="cb9-2"><a href="" aria-label="2"></a><span class="fu">length</span>(age)     <span class="co"># number of values: 5</span></span>
 <span id="cb9-3"><a href="" aria-label="3"></a><span class="fu">mean</span>(age)       <span class="co"># the mean</span></span>
 <span id="cb9-4"><a href="" aria-label="4"></a>age[<span class="dv">2</span>]          <span class="co"># the second value: 35</span></span>
-<span id="cb9-5"><a href="" aria-label="5"></a>age <span class="sc">+</span> <span class="dv">1</span>         <span class="co"># the calculation is done for every value</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The square brackets <code>[ ]</code> pick out values by their position in the vector: <code>age[2]</code> is the second value and <code>age[c(1, 3)]</code> the first and the third.</p>
+<span id="cb9-5"><a href="" aria-label="5"></a>age[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>)]    <span class="co"># the first and the third: 23 41</span></span>
+<span id="cb9-6"><a href="" aria-label="6"></a>age <span class="sc">+</span> <span class="dv">1</span>         <span class="co"># the calculation is done for every value</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The square brackets <code>[ ]</code> pick out values by their position in the vector: <code>age[2]</code> is the second value. To pick out several values at once, put their positions in a vector, which you also make with <code>c()</code>. In <code>age[c(1, 3)]</code>, <code>c(1, 3)</code> combines the positions 1 and 3, and you get the first and the third value.</p>
 </section>
 <section id="functions-and-arguments" class="slide level2">
 <h2>Functions and arguments</h2>
@@ -462,54 +471,63 @@
 <section id="help" class="slide level2">
 <h2>Help</h2>
 <p>Every function has a help page that explains what it does, which arguments it takes and what it returns. You open the help page with a question mark before the function’s name:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-label="1"></a>?mean</span>
-<span id="cb11-2"><a href="" aria-label="2"></a>?round</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-label="1"></a>?mean</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="" aria-label="1"></a>?round</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The help page appears under the <strong>Help</strong> tab, both in RStudio and in the panel here. The sections <strong>Usage</strong> and <strong>Arguments</strong> show how the function is written and what the arguments do, and at the bottom there are often examples you can copy and run. The language is compact, but you quickly get used to it.</p>
 </section>
 <section id="missing-values-na" class="slide level2">
 <h2>Missing values: NA</h2>
-<p><code>NA</code> means that a value is missing, for example because the person did not answer the question. R is careful: if a variable contains a single <code>NA</code>, the mean is also <code>NA</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="" aria-label="1"></a>wage <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">45</span>, <span class="cn">NA</span>, <span class="dv">52</span>)</span>
-<span id="cb12-2"><a href="" aria-label="2"></a><span class="fu">mean</span>(wage)                  <span class="co"># NA</span></span>
-<span id="cb12-3"><a href="" aria-label="3"></a><span class="fu">mean</span>(wage, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)    <span class="co"># 42.33: calculate without the missing values</span></span>
-<span id="cb12-4"><a href="" aria-label="4"></a><span class="fu">is.na</span>(wage)                 <span class="co"># FALSE FALSE TRUE FALSE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>na.rm = TRUE</code> means “remove NA”: remove the missing values before calculating. In <code>survey</code>, income is missing for 20 people, so you need the argument every time you calculate with <code>income</code>.</p>
+<p><code>NA</code> means that a value is missing, for example because the person did not answer the question. R is careful: if a variable contains a single <code>NA</code>, the mean is also <code>NA</code>. The same goes for other functions, such as the median.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a>wage <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">30</span>, <span class="dv">45</span>, <span class="cn">NA</span>, <span class="dv">52</span>)</span>
+<span id="cb13-2"><a href="" aria-label="2"></a><span class="fu">mean</span>(wage)                  <span class="co"># NA</span></span>
+<span id="cb13-3"><a href="" aria-label="3"></a><span class="fu">mean</span>(wage, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)    <span class="co"># 42.33: calculate without the missing values</span></span>
+<span id="cb13-4"><a href="" aria-label="4"></a><span class="fu">median</span>(wage)                <span class="co"># NA</span></span>
+<span id="cb13-5"><a href="" aria-label="5"></a><span class="fu">median</span>(wage, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)  <span class="co"># 45</span></span>
+<span id="cb13-6"><a href="" aria-label="6"></a><span class="fu">is.na</span>(wage)                 <span class="co"># FALSE FALSE TRUE FALSE</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>na.rm = TRUE</code> means “remove NA”: remove the missing values before calculating. It works the same way in <code>sum()</code>, which adds up the values, and <code>sd()</code>, which gives the standard deviation. In <code>survey</code>, income is missing for 20 people, so you need the argument every time you calculate with <code>income</code>.</p>
 </section>
 <section id="data-frames-a-dataset-in-r" class="slide level2">
 <h2>Data frames: a dataset in R</h2>
 <p>A dataset in R is called a data frame. It is a table in which each <strong>row</strong> is an observation, here a respondent, and each <strong>column</strong> is a variable. The functions <code>str()</code> and <code>summary()</code> give an overview of all variables at once:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a><span class="fu">str</span>(survey)        <span class="co"># each variable with its type and first values</span></span>
-<span id="cb13-2"><a href="" aria-label="2"></a><span class="fu">summary</span>(survey)    <span class="co"># mean, median, min and max for each variable</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-label="1"></a><span class="fu">str</span>(survey)        <span class="co"># each variable with its type and first values</span></span>
+<span id="cb14-2"><a href="" aria-label="2"></a><span class="fu">summary</span>(survey)    <span class="co"># mean, median, min and max for each variable</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In RStudio you can click on <code>survey</code> under <strong>Environment</strong>, or run <code>View(survey)</code>, to see the data as a spreadsheet. This also works in the panel: the data opens as a separate tab next to the script.</p>
 </section>
 <section id="a-variable-with" class="slide level2">
 <h2>A variable with <code>$</code></h2>
 <p>With the dollar sign you take a variable out of a dataset. <code>survey$income</code> means “the variable income in the dataset survey”, and the result is a vector that you can calculate with.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-label="1"></a><span class="fu">mean</span>(survey<span class="sc">$</span>income, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb14-2"><a href="" aria-label="2"></a><span class="fu">summary</span>(survey<span class="sc">$</span>income)</span>
-<span id="cb14-3"><a href="" aria-label="3"></a><span class="fu">table</span>(survey<span class="sc">$</span>party)    <span class="co"># how many prefer each party</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>If you write only <code>income</code>, R looks for an object of your own with that name, not for the variable in the dataset, and answers with an error. So always name the dataset: <code>survey$income</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="" aria-label="1"></a><span class="fu">mean</span>(survey<span class="sc">$</span>income, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb15-2"><a href="" aria-label="2"></a><span class="fu">summary</span>(survey<span class="sc">$</span>income)</span>
+<span id="cb15-3"><a href="" aria-label="3"></a><span class="fu">table</span>(survey<span class="sc">$</span>party)    <span class="co"># how many prefer each party</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="common-mistakes-with" class="slide level2">
+<h2>Common mistakes with <code>$</code></h2>
+<p>If you write only <code>income</code>, R looks for an object of your own with that name, not for the variable in the dataset, and answers <code>object 'income' not found</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource r fel number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-label="1"></a>income</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>So always name the dataset first:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="" aria-label="1"></a><span class="fu">head</span>(survey<span class="sc">$</span>income)    <span class="co"># the first six values</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After <code>$</code> R gives no error for a wrong name. A misspelt name such as <code>survey$incme</code> gives <code>NULL</code>, and <code>mean()</code> of it answers <code>NA</code> with a warning. A name that is only the start of a variable, such as <code>survey$inc</code>, silently gives <code>income</code>. Write the whole name.</p>
 </section>
 <section id="rows-and-columns-with-square-brackets" class="slide level2">
 <h2>Rows and columns with square brackets</h2>
 <p>Square brackets also work for datasets. Inside the brackets the rows come first, then a comma, and the columns last. Leaving a place empty means “all”.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="" aria-label="1"></a>survey[<span class="dv">1</span>, ]                       <span class="co"># the first row, all columns</span></span>
-<span id="cb15-2"><a href="" aria-label="2"></a>survey[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"party"</span>)]     <span class="co"># rows 1–3, two columns</span></span>
-<span id="cb15-3"><a href="" aria-label="3"></a>survey[survey<span class="sc">$</span>tv_hours <span class="sc">&gt;</span> <span class="dv">15</span>, ]    <span class="co"># more than 15 hours of TV a week</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="" aria-label="1"></a>survey[<span class="dv">1</span>, ]                       <span class="co"># the first row, all columns</span></span>
+<span id="cb18-2"><a href="" aria-label="2"></a>survey[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="fu">c</span>(<span class="st">"id"</span>, <span class="st">"party"</span>)]     <span class="co"># rows 1–3, two columns</span></span>
+<span id="cb18-3"><a href="" aria-label="3"></a>survey[survey<span class="sc">$</span>tv_hours <span class="sc">&gt;</span> <span class="dv">15</span>, ]    <span class="co"># more than 15 hours of TV a week</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>1:3</code> is a short way of writing <code>c(1, 2, 3)</code>. The last line keeps the rows where the condition is true, which we will use a lot in the next workshop when we compare groups of respondents.</p>
 </section>
 <section id="data-in-the-assignments" class="slide level2">
 <h2>Data in the assignments</h2>
 <p>In the assignments the data are simulated and created from your name, so everyone gets slightly different data. You load the data with a function that the assignment names, for example:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource r norun number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-label="1"></a>data1 <span class="ot">&lt;-</span> <span class="fu">make_data1</span>()      <span class="co"># assignment 2</span></span>
-<span id="cb16-2"><a href="" aria-label="2"></a>data3 <span class="ot">&lt;-</span> <span class="fu">make_data3</span>()      <span class="co"># assignment 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource r norun number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="" aria-label="1"></a>data1 <span class="ot">&lt;-</span> <span class="fu">make_data1</span>()      <span class="co"># assignment 2</span></span>
+<span id="cb19-2"><a href="" aria-label="2"></a>data3 <span class="ot">&lt;-</span> <span class="fu">make_data3</span>()      <span class="co"># assignment 3</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The line runs the function and saves the result as a data frame with the name on the left, just like <code>read.csv()</code>. The functions exist only in the assignments and cannot be run here. What the variables mean is described in the assignment’s <strong>codebook</strong>.</p>
 </section>
 <section id="packages" class="slide level2">
 <h2>Packages</h2>
 <p>A package is an add-on to R with more functions. The course uses the package <strong>stargazer</strong> to make tables. A package is installed once per computer and then loaded every time you start R:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource r norun number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="" aria-label="1"></a><span class="fu">install.packages</span>(<span class="st">"stargazer"</span>)    <span class="co"># once per computer</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="" aria-label="1"></a><span class="fu">library</span>(stargazer)               <span class="co"># every time you start R</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource r norun number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="" aria-label="1"></a><span class="fu">install.packages</span>(<span class="st">"stargazer"</span>)    <span class="co"># once per computer</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="" aria-label="1"></a><span class="fu">library</span>(stargazer)               <span class="co"># every time you start R</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In the R panel and in the assignments stargazer is already installed, so there <code>library(stargazer)</code> is enough. The message about how to cite the package is not an error.</p>
 </section>
 <section id="when-something-goes-wrong" class="slide level2">
@@ -521,7 +539,16 @@
 <li>A decimal comma instead of a point, or text without quotation marks.</li>
 <li>The data have not been read yet. Run the line with <code>read.csv()</code> first.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource r fel number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="" aria-label="1"></a><span class="fu">Mean</span>(survey<span class="sc">$</span>income)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource r fel number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="" aria-label="1"></a><span class="fu">Mean</span>(survey<span class="sc">$</span>income)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="three-more-error-messages" class="slide level2">
+<h2>Three more error messages</h2>
+<ul>
+<li><code>unexpected '='</code>: a condition needs two equals signs. Write <code>survey$year == 2022</code>; a single <code>=</code> is for arguments, as in <code>na.rm = TRUE</code>.</li>
+<li><code>unexpected ')'</code> or <code>unexpected ']'</code>: a bracket is missing or in the wrong place. Count the brackets on the line; each <code>(</code> and <code>[</code> needs its own <code>)</code> and <code>]</code>.</li>
+<li><code>undefined columns selected</code>: the comma is missing in the square brackets of a dataset. Rows come before the comma, so write <code>survey[survey$year == 2022, ]</code>, not <code>survey[survey$year == 2022]</code>.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource r fel number-lines code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="" aria-label="1"></a>survey[survey<span class="sc">$</span>year <span class="sc">==</span> <span class="dv">2022</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="exercises" class="slide level2">
 <h2>Exercises</h2>
@@ -533,6 +560,38 @@
 <li>In which year was the oldest person born? (Hint: <code>min()</code>.)</li>
 <li>Open the help page for <code>median()</code>. What does the argument <code>na.rm</code> do?</li>
 </ol>
+</section>
+<section id="installing-r-on-your-own-computer" class="slide level2">
+<h2>Installing R on your own computer</h2>
+<p>You do not need to install R for the workshops or for the assignment portal, since both run R in your browser.</p>
+<p>If you want to practise on your own computer, install two free programs, in this order:</p>
+<ol type="1">
+<li><strong>R</strong> from <a href="https://cran.r-project.org/" target="_blank" rel="noopener">cran.r-project.org</a></li>
+<li><strong>RStudio Desktop</strong> from <a href="https://posit.co/download/rstudio-desktop/" target="_blank" rel="noopener">posit.co/download/rstudio-desktop</a></li>
+</ol>
+<div style="margin-bottom: 0.5em">
+<p>There is a step-by-step guide in the appendix <a href="https://rstudio-education.github.io/hopr/starting.html" target="_blank" rel="noopener">Installing R and RStudio</a> of the free online book <em>Hands-On Programming with R</em>.</p>
+</div>
+</section>
+<section id="if-the-assignment-portal-does-not-work" class="slide level2">
+<h2>If the assignment portal does not work</h2>
+<p>You need a computer, an internet connection and an up-to-date browser. R usually takes about half a minute to start.</p>
+<ul>
+<li><strong>The page does not load, or R does not start:</strong> reload the page. Then turn off browser extensions that block ads or scripts. If that does not help, try another network or another browser.</li>
+<li><strong>Your work is saved in your browser:</strong> do not clear cookies or browsing data, and do not work in a private window.</li>
+<li><strong>To change browser or computer:</strong> press <strong>Save progress to file</strong> first. Then open the assignment in the new browser, press <strong>Continue from file</strong> on the first page and choose the file.</li>
+</ul>
+</section>
+<section id="if-the-portal-does-not-accept-an-answer-or-a-file" class="slide level2">
+<h2>If the portal does not accept an answer or a file</h2>
+<ul>
+<li><strong>An answer is not accepted:</strong> write the number exactly as R shows it, with the minus sign if there is one. Check that you read the right row: the slope is on the row with the variable’s name.</li>
+<li><strong>A file cannot be added:</strong> it must be ticked under <strong>Files and attachments</strong>. Each question that asks for a file needs a file of its own.</li>
+<li><strong>A box says that the portal has stopped, or the problem remains:</strong> contact the teacher. Say which assignment, level and browser it is about.</li>
+</ul>
+<div style="margin-bottom: 0.5em">
+<p>The full page is called <em>Portal help</em> and is on Canvas.</p>
+</div>
 
 </section>
     </div>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="sv" data-store="ab-backup:inlamning-2-wa4-sv">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bivariat regression</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4f1;color:#1c1c1c;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:820px;margin:0 auto;padding:28px 32px 60px;background:#fff}
+h1{font-size:1.7rem;line-height:1.25;margin:0 0 4px}
+h2{font-size:1.25rem;margin:36px 0 10px;padding-top:14px;border-top:1px solid #d0d0ca}
+h3{font-size:1.08rem;margin:22px 0 8px}
+h4{font-size:1rem;margin:18px 0 6px}
+p{margin:0 0 12px}
+.badge{color:#555;margin:0 0 8px}
+.version{font-style:italic;color:#444}
+.box{border:1px solid #9aa7b8;background:#eef3f9;border-radius:6px;padding:14px 18px;margin:16px 0}
+.box p:last-child{margin-bottom:0}
+.warn{border-color:#b3261e;background:#fdecea;font-weight:600}
+.hint{color:#555;font-size:.92rem;margin:0 0 8px}
+.aside{border-left:3px solid #c9c9c2;padding-left:14px;font-style:italic}
+button{font:inherit;padding:9px 18px;border:1px solid #1d4f91;border-radius:6px;background:#1d4f91;color:#fff;cursor:pointer}
+pre{background:#f4f4f1;border:1px solid #deded8;border-radius:4px;padding:10px 12px;margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:.88rem}
+code{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace;font-size:.92em}
+img{max-width:100%;height:auto}
+.table{overflow-x:auto;margin:0 0 14px}
+table{border-collapse:collapse;max-width:100%;font-size:.9rem;border-top:1px solid #000;border-bottom:1px solid #000}
+th,td{padding:4px 10px 4px 4px;text-align:left;vertical-align:top}
+thead tr:last-child th{border-bottom:1px solid #000}
+td.span,th.span{text-align:center}
+.codebook td{border-top:1px solid #e3e3de}
+.q{margin:20px 0;padding:14px 16px;border:1px solid #d5d5cf;border-radius:6px}
+.q-head{margin:0 0 8px}
+.q-num{display:block;font-weight:700}
+.q-head p:last-child{margin-bottom:0}
+.field{margin:8px 0}
+.field>label,.field>.label{display:block;margin-bottom:3px}
+input[type=text],textarea,select{font:inherit;max-width:100%;padding:7px 9px;border:1px solid #8a8a84;border-radius:4px;background:#fff;color:inherit}
+input[type=text]{width:320px}
+.name input[type=text]{width:100%}
+textarea{display:block;width:100%;min-height:5em;resize:vertical;overflow:hidden}
+textarea.code{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace;font-size:.88rem}
+.choices{list-style:none;margin:6px 0 0;padding:0}
+.choices li{margin:4px 0}
+.choices label{display:flex;gap:9px;align-items:baseline;cursor:pointer}
+.gap input[type=text]{width:150px}
+.printed{display:none}
+[hidden]{display:none!important}
+@page{size:A4;margin:16mm 15mm}
+@media print{
+body{background:none;font-size:10.5pt;line-height:1.4}
+main{max-width:none;margin:0;padding:0}
+.no-print{display:none!important}
+h1{font-size:16pt}h2{font-size:13pt;margin-top:18pt}h3{font-size:11.5pt}
+h2,h3,h4,.q-head{break-after:avoid}
+.q{break-inside:avoid;border:0;border-radius:0;padding:0;margin:10pt 0 14pt}
+.field>label,.field>.label{break-after:avoid}
+p,.printed{orphans:3;widows:3}
+pre,tr,img{break-inside:avoid}
+a{color:inherit;text-decoration:none}
+.table{overflow:visible}
+table{font-size:8.5pt;width:auto}
+table.wide{font-size:6.5pt}
+th,td{padding:2pt 6pt 2pt 2pt;overflow-wrap:break-word}
+.scripts input[type=text],.scripts textarea,.scripts select{display:none}
+.scripts .printed{display:block;border:1px solid #777;padding:4pt 6pt;min-height:18pt;white-space:pre-wrap;overflow-wrap:anywhere}
+.scripts .printed.large{min-height:60pt}
+.scripts .printed.code{font-family:Consolas,Menlo,"DejaVu Sans Mono",monospace;font-size:8.5pt}
+.scripts .gap .printed{display:inline-block;min-width:60pt;min-height:0;padding:0 4pt}
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Bivariat regression</h1>
+<p class="badge">Inlämningsuppgift 2</p>
+<div class="box warn not-saved no-print" role="alert"><p>Webbläsaren kan inte spara det du skriver här. Dina svar försvinner om du stänger fliken eller laddar om sidan. Skriv ut dokumentet eller spara det som PDF innan du stänger fliken.</p></div>
+<div class="box no-print"><p>Det här är en reservversion av inlämningen. Använd den bara om inlämningsportalen inte fungerar. Gör analysen i R på din egen dator, skriv dina svar direkt i det här dokumentet och skriv sedan ut det som en PDF (Skriv ut, sedan Spara som PDF). Lämna in PDF:en tillsammans med de filer som frågorna ber om.</p></div>
+<p class="hint saved no-print" hidden>Det du skriver sparas i den här webbläsaren på den här datorn. Skriv ut eller spara som PDF innan du stänger fliken.</p>
+<p class="no-print"><button type="button" data-print>Skriv ut eller spara som PDF</button></p>
+<div class="name"><div class="field"><label for="f-student-name">Ditt namn (för- och efternamn)</label><input type="text" id="f-student-name" data-field="student-name" autocomplete="off"><div class="printed" aria-hidden="true"></div></div></div>
+<p class="version">Reservversion: frågorna, variablerna och datan är desamma för alla studenter.</p>
+<p>Både forskare och studenter är ofta intresserade av sambandet mellan två variabler. Är ekonomiskt ojämlika länder mindre benägna att vara demokratiska? Deltar personer med högre inkomst eller utbildning mer i politiken? Upplever kvinnor mer diskriminering på arbetsmarknaden än män? I den här inlämningsuppgiften arbetar du med frågor av den generella formen &quot;har <em>X</em> samband med <em>Y</em>?&quot;. Tanken är att du ska vänja dig vid att tolka resultat från bivariat regressionsanalys och lära dig att genomföra och tolka sådana analyser i R.</p><p>Uppgiften har två delar med var sitt dataset. Båda dataseten är simulerade. Börja varje del med att ladda in datan i R.</p>
+<h2>Så läser du in datan</h2>
+<p>Datan finns i filerna nedan. Klicka på en fil för att ladda ner den. Spara filerna i samma mapp som ditt R-skript och gör den mappen till arbetsmapp (i RStudio: <strong>Session › Set Working Directory › To Source File Location</strong>). Läs sedan in datan med en av raderna nedan.</p>
+<ul><li><a href="data1.RData" download>data1.RData</a></li><li><a href="data1.csv" download>data1.csv</a></li><li><a href="data2.RData" download>data2.RData</a></li><li><a href="data2.csv" download>data2.csv</a></li></ul>
+<pre><code>load(&quot;data1.RData&quot;)
+data1 &lt;- read.csv(&quot;data1.csv&quot;)
+
+load(&quot;data2.RData&quot;)
+data2 &lt;- read.csv(&quot;data2.csv&quot;)</code></pre>
+<p class="hint">Använd helst .RData-filen: med read.csv() blir kategorivariabler vanlig text.</p>
+<h2>Kodbok</h2>
+<p>Två simulerade dataset. <strong>Del 1</strong> (<code>data1</code>): 192 länder. <strong>Del 2</strong> (<code>data2</code>): 7 000 kommuner i ett europeiskt land. <code>NA</code> betyder att värdet saknas.</p>
+<div class="table"><table class="codebook"><thead><tr><th>Del</th><th>Variabel</th><th>Beskrivning</th></tr></thead><tbody><tr><td>1</td><td>country_id</td><td>Landets löpnummer, 1–192</td></tr><tr><td>1</td><td>democracy</td><td>Demokrati, skala 0–10 (0 = minst demokratiskt, 10 = mest demokratiskt)</td></tr><tr><td>1</td><td>edu_spending</td><td>Utbildningsutgifter: statens totala utgifter för utbildning i procent av BNP (saknas för en del länder)</td></tr><tr><td>1</td><td>electricity</td><td>Tillgång till elektricitet: andel (%) av befolkningen</td></tr><tr><td>1</td><td>sanitation</td><td>Grundläggande sanitet: andel (%) av befolkningen som använder säkert hanterade sanitetstjänster</td></tr><tr><td>1</td><td>co2</td><td>CO2-utsläpp, metriska ton per capita (saknas för några länder)</td></tr><tr><td>2</td><td>municipality_ID</td><td>Kommunens löpnummer, 1–7 000 (slumpmässigt)</td></tr><tr><td>2</td><td>population</td><td>Total befolkning</td></tr><tr><td>2</td><td>men</td><td>Antal män</td></tr><tr><td>2</td><td>women</td><td>Antal kvinnor</td></tr><tr><td>2</td><td>employed</td><td>Antal sysselsatta</td></tr><tr><td>2</td><td>outmigrants</td><td>Antal utflyttare</td></tr><tr><td>2</td><td>share_rrp</td><td>Det högerradikala populistpartiets röstandel (%) i det senaste nationella valet</td></tr></tbody></table></div>
+<h2>1. Del 1: Demokrati och offentliga nyttigheter</h2>
+<p>Sambandet mellan demokrati och tillhandahållande av offentliga nyttigheter (public goods) har länge intresserat samhällsvetare. En vanlig hypotes är att icke-demokratiskt styre åtföljs av lågt tillhandahållande av offentliga nyttigheter. Du ska undersöka detta med bivariat regression på data om 192 länder, av samma slag som data från internationella databaser (Världsbanken och WHO).</p>
+<p>Den oberoende variabeln <strong>Demokrati</strong> (<code>democracy</code>) mäts på en skala från 0–10, där 0 är minst demokratiskt och 10 mest demokratiskt. Det finns fyra indikatorer på tillhandahållande av offentliga nyttigheter, och var och en används som beroende variabel i en egen bivariat regression:</p><ul><li><strong>Utbildningsutgifter</strong> (<code>edu_spending</code>): statens totala utgifter för utbildning i procent av BNP.</li><li><strong>Tillgång till elektricitet</strong> (<code>electricity</code>): andelen av befolkningen som har tillgång till elektricitet.</li><li><strong>Grundläggande sanitet</strong> (<code>sanitation</code>): andelen av befolkningen som använder säkert hanterade sanitetstjänster (toaletter och latriner).</li><li><strong>CO2-utsläpp</strong> (<code>co2</code>): metriska ton per capita.</li></ul><p>För en del länder saknas uppgifter om utbildningsutgifter och CO2-utsläpp (<code>NA</code>).</p>
+<h2>2. Del 1: Skatta och tolka modellerna</h2>
+<p>Skatta fyra bivariata regressionsmodeller i R, en för varje beroende variabel, alla med <strong>Demokrati</strong> (<code>democracy</code>) som oberoende variabel. Den första modellen skattar du till exempel så här:</p>
+<pre><code>summary(lm(edu_spending ~ democracy, data = data1))</code></pre>
+<p>Skatta varje modell på hela <code>data1</code>. Ta inte bort länder med saknade värden i förväg (till exempel med <code>na.omit()</code>): <code>lm()</code> hoppar själv över de länder som saknar värde i just den modellens variabler.</p><p>R skiljer på stora och små bokstäver: variabeln för CO2-utsläpp heter <code>co2</code>.</p><p>Ange den skattade lutningskoefficienten för Demokrati från din egen körning. Skriv in talen som R visar dem, med minst fyra siffror (nollor i början räknas inte: 0,0123 har tre siffror). Behåll utskrifterna; du behöver standardfelen och p-värdena i tolkningsfrågan längre ner.</p>
+<div class="q"><div class="q-head" id="q-b-edu"><span class="q-num">Fråga 2.1</span><p>Skatta modellen med utbildningsutgifter (<code>edu_spending</code>) som beroende variabel och Demokrati som oberoende. Vilken lutningskoefficient får du för Demokrati?</p></div><div class="field"><input type="text" id="f-b-edu" data-field="b-edu" autocomplete="off" aria-labelledby="q-b-edu" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-b-el"><span class="q-num">Fråga 2.2</span><p>Skatta modellen med tillgång till elektricitet (<code>electricity</code>) som beroende variabel och Demokrati som oberoende. Vilken lutningskoefficient får du för Demokrati?</p></div><div class="field"><input type="text" id="f-b-el" data-field="b-el" autocomplete="off" aria-labelledby="q-b-el" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-b-san"><span class="q-num">Fråga 2.3</span><p>Skatta modellen med grundläggande sanitet (<code>sanitation</code>) som beroende variabel och Demokrati som oberoende. Vilken lutningskoefficient får du för Demokrati?</p></div><div class="field"><input type="text" id="f-b-san" data-field="b-san" autocomplete="off" aria-labelledby="q-b-san" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-b-co2"><span class="q-num">Fråga 2.4</span><p>Skatta modellen med CO2-utsläpp (<code>co2</code>) som beroende variabel och Demokrati som oberoende. Vilken lutningskoefficient får du för Demokrati?</p></div><div class="field"><input type="text" id="f-b-co2" data-field="b-co2" autocomplete="off" aria-labelledby="q-b-co2" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<h3>Tolkning och slutsats</h3>
+<p>Hypotesen gäller tillhandahållandet av offentliga nyttigheter: icke-demokratiskt styre antas åtföljas av lågt tillhandahållande. Stöds hypotesen av din analys? Svara utifrån dina egna skattningar, och tänk på vad var och en av de fyra variablerna säger om tillhandahållandet av offentliga nyttigheter.</p>
+<div class="q"><div class="q-head" id="q-t1-tolkning"><span class="q-num">Fråga 2.5</span><p>Hur ska de fyra lutningskoefficienterna (<em>b</em>-koefficienterna) för Demokrati tolkas? Beskriv för var och en av de fyra beroende variablerna vad ett steg uppåt på demokratiskalan innebär. Är sambanden mellan demokrati och de olika indikatorerna statistiskt skilda från 0? Motivera med standardfel, <em>t</em>-värden eller <em>p</em>-värden från dina egna körningar.</p></div><div class="field"><textarea id="f-t1-tolkning" data-field="t1-tolkning" autocomplete="off" aria-labelledby="q-t1-tolkning" rows="10"></textarea><div class="printed large" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-t1-slutsats"><span class="q-num">Fråga 2.6</span><p>Vilken slutsats kan du dra om sambandet mellan demokrati och tillhandahållande av offentliga nyttigheter utifrån dina svar ovan?</p></div><div class="field"><textarea id="f-t1-slutsats" data-field="t1-slutsats" autocomplete="off" aria-labelledby="q-t1-slutsats" rows="10"></textarea><div class="printed large" aria-hidden="true"></div></div></div>
+<h2>3. Del 2: Högerradikal populism</h2>
+<p>På senare tid har samhällsvetare i stor utsträckning försökt förklara den ökade uppslutningen kring populistiska högerradikala partier i Europa och Nordamerika. Till en början fokuserade litteraturen på förklarande faktorer som invandring, men även på politiska institutioner som valsystemet. På senare tid har många forskare hävdat att sådana faktorer inte räcker för att förstå högerradikala partiers framgångar. I stället bör högerradikal populism, enligt dessa forskare, ses som en motreaktion mot den globalisering och urbanisering som präglat de senaste decennierna i Västeuropa och Nordamerika.</p>
+<p>Forskare inom denna nyare litteratur har därför ställt upp hypotesen att väljarstödet för högerradikala populister är högre i geografiska områden som upplever ekonomisk tillbakagång och utflyttning. Vissa har också hävdat att globalisering och urbanisering har gjort att en del områden blivit könsmässigt obalanserade. Eftersom kvinnor är mindre benägna att rösta på högerradikala populister kan man anta att den här typen av partier har lägre stöd i områden med en större andel kvinnor.</p>
+<p>Du ska undersöka några av dessa nyare förklaringar genom att tillämpa regressionsanalys på data om kommunerna i ett europeiskt land. Datan är <strong>simulerad</strong>, men den följer mönstren i ett verkligt land. Den beroende variabeln är ett högerradikalt populistpartis röstandel (i procent) i det senaste nationella valet i respektive kommun (<code>share_rrp</code>). Du ska studera sambandet mellan röstandelen och tre oberoende variabler:</p><ol><li>det totala antalet utflyttare som andel (i procent) av den totala befolkningen (<code>share_outmigration</code>),</li><li>andelen (i procent) kvinnor i den totala befolkningen (<code>share_women</code>) och</li><li>andelen (i procent) sysselsatta i den totala befolkningen (<code>share_employed</code>).</li></ol>
+<h2>4. Del 2: Skapa andelarna</h2>
+<p>Som ett första steg behöver du skapa <code>share_outmigration</code>, <code>share_women</code> och <code>share_employed</code>. I datan finns bara det totala antalet utflyttare, kvinnor och sysselsatta per kommun. Kommunerna är dock av mycket olika storlek: de största har hundratusentals invånare, de minsta bara några tusen. För att kunna jämföra kommuner måste du därför standardisera variablerna utifrån befolkningens storlek.</p><p>Skapa andelarna i R med följande kommandon:</p>
+<pre><code>data2$share_outmigration &lt;- 100 * data2$outmigrants / data2$population
+data2$share_women &lt;- 100 * data2$women / data2$population
+data2$share_employed &lt;- 100 * data2$employed / data2$population</code></pre>
+<h2>5. Del 2: Deskriptiv tabell</h2>
+<p><strong>a)</strong> Skapa en tabell som innehåller medelvärde, standardavvikelse och variationsbredd (största minus minsta värdet) för de fyra variablerna <code>share_rrp</code>, <code>share_outmigration</code>, <code>share_women</code> och <code>share_employed</code>. Spara tabellen i ett objekt som heter <code>tabell1</code>, med <strong>en rad per variabel</strong> (en data.frame eller en matris).</p>
+<p>Ett sätt är att först lägga de fyra variablerna i en egen data.frame och sedan använda <code>sapply()</code> med <code>mean</code>, <code>sd</code> och en egen funktion för variationsbredden, till exempel <code>function(x) max(x) - min(x)</code>. Lägg sedan de tre resultaten bredvid varandra med <code>data.frame()</code>, så får varje variabel en egen rad.</p>
+<div class="q"><div class="q-head" id="q-b-check"><span class="q-num">Fråga 5.1</span><p>Det finns en tabell som heter <code>tabell1</code>, och den innehåller medelvärde, standardavvikelse och variationsbredd för de fyra variablerna</p></div><p class="hint no-print">Gör det här i R och klistra in koden och utskriften i rutan.</p><div class="field"><label for="f-b-check">Kod och utskrift:</label><textarea id="f-b-check" data-field="b-check" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<p>Läs av din tabell och skriv in värdena som R visar dem, med minst fyra siffror. Avrunda inte tabellen innan du läser av den, för då kan det bli för få siffror:</p>
+<div class="q"><div class="q-head" id="q-b-rrp-mean"><span class="q-num">Fråga 5.2</span><p>Medelvärdet av <code>share_rrp</code>:</p></div><div class="field"><input type="text" id="f-b-rrp-mean" data-field="b-rrp-mean" autocomplete="off" aria-labelledby="q-b-rrp-mean" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-b-rrp-sd"><span class="q-num">Fråga 5.3</span><p>Standardavvikelsen för <code>share_rrp</code>:</p></div><div class="field"><input type="text" id="f-b-rrp-sd" data-field="b-rrp-sd" autocomplete="off" aria-labelledby="q-b-rrp-sd" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-b-women-mean"><span class="q-num">Fråga 5.4</span><p>Medelvärdet av <code>share_women</code>:</p></div><div class="field"><input type="text" id="f-b-women-mean" data-field="b-women-mean" autocomplete="off" aria-labelledby="q-b-women-mean" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-b-emp-range"><span class="q-num">Fråga 5.5</span><p>Variationsbredden för <code>share_employed</code>:</p></div><div class="field"><input type="text" id="f-b-emp-range" data-field="b-emp-range" autocomplete="off" aria-labelledby="q-b-emp-range" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<p>Spara sedan tabellen som en <strong>egen fil</strong> med namnet <code>tabell1.html</code>. Paketet <code>stargazer</code> är installerat, och <code>summary = FALSE</code> gör att tabellen sparas som den är:</p>
+<pre><code>library(stargazer)
+stargazer(tabell1, type = &quot;html&quot;, summary = FALSE, out = &quot;tabell1.html&quot;)</code></pre>
+<div class="q"><div class="q-head" id="q-b-file"><span class="q-num">Fråga 5.6</span><p>Deskriptiv tabell (lägg till filen i inlämningen)</p></div><p>Lämna in filen (den deskriptiva tabellen) tillsammans med PDF:en i lärplattformen.</p><div class="field"><label for="f-b-file">Filens namn:</label><input type="text" id="f-b-file" data-field="b-file" autocomplete="off"><div class="printed" aria-hidden="true"></div></div></div>
+<h2>6. Del 2: Spridningsdiagram</h2>
+<p><strong>b)</strong> Skapa tre spridningsdiagram med regressionslinjer, ett för varje oberoende variabel, som visar dess samband med <code>share_rrp</code>. Kom ihåg att alltid ha den beroende variabeln (<code>share_rrp</code>) på y-axeln.</p><p>Spara diagrammen som bildfiler med exakt de här namnen: <code>plot_outmigration.png</code>, <code>plot_women.png</code> och <code>plot_employed.png</code>.</p>
+<p>Så här kan det första diagrammet se ut:</p>
+<pre><code>png(&quot;plot_outmigration.png&quot;)
+plot(share_rrp ~ share_outmigration, data = data2)
+abline(lm(share_rrp ~ share_outmigration, data = data2))
+dev.off()</code></pre>
+<div class="q"><div class="q-head" id="q-c-out"><span class="q-num">Fråga 6.1</span><p><code>plot_outmigration.png</code> är sparad</p></div><p class="hint no-print">Gör det här i R och klistra in koden och utskriften i rutan.</p><div class="field"><label for="f-c-out">Kod och utskrift:</label><textarea id="f-c-out" data-field="c-out" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-c-women"><span class="q-num">Fråga 6.2</span><p><code>plot_women.png</code> är sparad</p></div><p class="hint no-print">Gör det här i R och klistra in koden och utskriften i rutan.</p><div class="field"><label for="f-c-women">Kod och utskrift:</label><textarea id="f-c-women" data-field="c-women" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-c-emp"><span class="q-num">Fråga 6.3</span><p><code>plot_employed.png</code> är sparad</p></div><p class="hint no-print">Gör det här i R och klistra in koden och utskriften i rutan.</p><div class="field"><label for="f-c-emp">Kod och utskrift:</label><textarea id="f-c-emp" data-field="c-emp" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-c-file1"><span class="q-num">Fråga 6.4</span><p>Första diagrammet (lägg till filen i inlämningen)</p></div><p>Lämna in filen (det första diagrammet) tillsammans med PDF:en i lärplattformen.</p><div class="field"><label for="f-c-file1">Filens namn:</label><input type="text" id="f-c-file1" data-field="c-file1" autocomplete="off"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-c-file2"><span class="q-num">Fråga 6.5</span><p>Andra diagrammet (lägg till filen i inlämningen)</p></div><p>Lämna in filen (det andra diagrammet) tillsammans med PDF:en i lärplattformen.</p><div class="field"><label for="f-c-file2">Filens namn:</label><input type="text" id="f-c-file2" data-field="c-file2" autocomplete="off"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-c-file3"><span class="q-num">Fråga 6.6</span><p>Tredje diagrammet (lägg till filen i inlämningen)</p></div><p>Lämna in filen (det tredje diagrammet) tillsammans med PDF:en i lärplattformen.</p><div class="field"><label for="f-c-file3">Filens namn:</label><input type="text" id="f-c-file3" data-field="c-file3" autocomplete="off"><div class="printed" aria-hidden="true"></div></div></div>
+<h2>7. Del 2: Regressioner</h2>
+<p><strong>c)</strong> Kör tre bivariata regressioner med <code>share_rrp</code> som beroende variabel, en för var och en av de tre oberoende variablerna. Spara modellerna som <code>m1</code> (<code>share_outmigration</code>), <code>m2</code> (<code>share_women</code>) och <code>m3</code> (<code>share_employed</code>), som i exemplet nedan. Använde du samma namn i del 1 skrivs de gamla modellerna över, och det gör inget.</p>
+<pre><code>m1 &lt;- lm(share_rrp ~ share_outmigration, data = data2)</code></pre>
+<div class="q"><div class="q-head" id="q-r-m1"><span class="q-num">Fråga 7.1</span><p><code>m1</code> är en regression med <code>share_rrp</code> som beroende variabel (till vänster om <code>~</code>) och <code>share_outmigration</code> som oberoende</p></div><p class="hint no-print">Gör det här i R och klistra in koden och utskriften i rutan.</p><div class="field"><label for="f-r-m1">Kod och utskrift:</label><textarea id="f-r-m1" data-field="r-m1" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-r-m2"><span class="q-num">Fråga 7.2</span><p><code>m2</code> är en regression med <code>share_rrp</code> som beroende variabel (till vänster om <code>~</code>) och <code>share_women</code> som oberoende</p></div><p class="hint no-print">Gör det här i R och klistra in koden och utskriften i rutan.</p><div class="field"><label for="f-r-m2">Kod och utskrift:</label><textarea id="f-r-m2" data-field="r-m2" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-r-m3"><span class="q-num">Fråga 7.3</span><p><code>m3</code> är en regression med <code>share_rrp</code> som beroende variabel (till vänster om <code>~</code>) och <code>share_employed</code> som oberoende</p></div><p class="hint no-print">Gör det här i R och klistra in koden och utskriften i rutan.</p><div class="field"><label for="f-r-m3">Kod och utskrift:</label><textarea id="f-r-m3" data-field="r-m3" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<p>Skriv in lutningskoefficienterna från dina modeller som <code>summary(m1)</code>, <code>summary(m2)</code> och <code>summary(m3)</code> visar dem, med minst fyra siffror. En stargazer-tabell visar bara tre decimaler, och det kan vara för få:</p>
+<div class="q"><div class="q-head" id="q-r-b1"><span class="q-num">Fråga 7.4</span><p>Lutningskoefficienten för <code>share_outmigration</code> i <code>m1</code>:</p></div><div class="field"><input type="text" id="f-r-b1" data-field="r-b1" autocomplete="off" aria-labelledby="q-r-b1" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-r-b2"><span class="q-num">Fråga 7.5</span><p>Lutningskoefficienten för <code>share_women</code> i <code>m2</code>:</p></div><div class="field"><input type="text" id="f-r-b2" data-field="r-b2" autocomplete="off" aria-labelledby="q-r-b2" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-r-b3"><span class="q-num">Fråga 7.6</span><p>Lutningskoefficienten för <code>share_employed</code> i <code>m3</code>:</p></div><div class="field"><input type="text" id="f-r-b3" data-field="r-b3" autocomplete="off" aria-labelledby="q-r-b3" inputmode="decimal"><div class="printed" aria-hidden="true"></div></div></div>
+<p>Presentera sedan resultaten från de tre regressionerna i <strong>en</strong> tabell och spara den som fil med namnet <code>regressioner.html</code>. Ändrar du en modell efteråt behöver du spara tabellen på nytt. Paketet <code>stargazer</code> är installerat:</p>
+<pre><code>library(stargazer)
+stargazer(m1, m2, m3, type = &quot;html&quot;, out = &quot;regressioner.html&quot;)</code></pre>
+<p>En sådan fil är en liten webbsida med tabellen. När du senare skriver en uppsats öppnar du filen i webbläsaren, markerar tabellen, kopierar den och klistrar in den i Word eller Google Docs.</p>
+<div class="q"><div class="q-head" id="q-r-file"><span class="q-num">Fråga 7.7</span><p>Tabellen med regressionerna är sparad som fil</p></div><p class="hint no-print">Gör det här i R och klistra in koden och utskriften i rutan.</p><div class="field"><label for="f-r-file">Kod och utskrift:</label><textarea id="f-r-file" data-field="r-file" autocomplete="off" rows="4" class="code" spellcheck="false"></textarea><div class="printed large code" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-r-attached"><span class="q-num">Fråga 7.8</span><p>Tabell med de tre regressionerna (lägg till filen i inlämningen)</p></div><p>Lämna in filen (tabellen med regressionerna) tillsammans med PDF:en i lärplattformen.</p><div class="field"><label for="f-r-attached">Filens namn:</label><input type="text" id="f-r-attached" data-field="r-attached" autocomplete="off"><div class="printed" aria-hidden="true"></div></div></div>
+<h2>8. Del 2: Tolkning</h2>
+<div class="q"><div class="q-head" id="q-e-tolkning"><span class="q-num">Fråga 8.1</span><p><strong>d)</strong> Tolka regressionskoefficienterna och pröva om de är statistiskt skilda från 0, med hjälp av standardfelen, <em>t</em>-värdena eller <em>p</em>-värdena i dina utskrifter. Kommentera även modellernas passform.</p></div><div class="field"><textarea id="f-e-tolkning" data-field="e-tolkning" autocomplete="off" aria-labelledby="q-e-tolkning" rows="10"></textarea><div class="printed large" aria-hidden="true"></div></div></div>
+<div class="q"><div class="q-head" id="q-e-hypoteser"><span class="q-num">Fråga 8.2</span><p><strong>e)</strong> Hur väl håller de hypoteser som forskare inom den nyare litteraturen har utvecklat om högerradikalt populistiskt röstande, när de konfronteras med data från det här landet? Diskutera!</p></div><div class="field"><textarea id="f-e-hypoteser" data-field="e-hypoteser" autocomplete="off" aria-labelledby="q-e-hypoteser" rows="10"></textarea><div class="printed large" aria-hidden="true"></div></div></div>
+<div class="no-print"><h2>Så lämnar du in</h2>
+<p>Kontrollera att ditt namn står överst och att du har svarat på alla frågor. Skriv ut dokumentet som en PDF med knappen nedan. Ladda upp PDF:en, ditt R-skript och de filer som frågorna ber om i lärplattformen.</p><p class="no-print"><button type="button" data-print>Skriv ut eller spara som PDF</button></p></div>
+</main>
+<script>
+(function(){
+'use strict';
+var root=document.documentElement,key=root.getAttribute('data-store'),store=null;
+root.classList.add('scripts');
+function all(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));}
+function works(on){
+  all('.not-saved').forEach(function(e){e.hidden=on;});
+  all('.saved').forEach(function(e){e.hidden=!on;});
+}
+function read(){
+  try{var v=JSON.parse(store.getItem(key)||'{}');return v&&typeof v==='object'?v:{};}catch(e){return{};}
+}
+try{
+  store=window.localStorage;
+  store.setItem(key+':test','1');
+  store.removeItem(key+':test');
+}catch(e){store=null;}
+works(store!==null);
+function save(name,value){
+  if(store===null)return;
+  try{var s=read();s[name]=value;store.setItem(key,JSON.stringify(s));works(true);}catch(e){works(false);}
+}
+function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+4)+'px';}
+function shown(f){return f.tagName==='SELECT'?(f.selectedIndex>0?f.options[f.selectedIndex].text:''):f.value;}
+function show(f){
+  var p=f.parentNode.querySelector('.printed');
+  if(p)p.textContent=shown(f);
+  if(f.tagName==='TEXTAREA')grow(f);
+}
+var state=store===null?{}:read();
+var fields=all('[data-field]');
+fields.forEach(function(f){
+  var name=f.getAttribute('data-field'),v=state[name];
+  if(typeof v==='string')f.value=v;
+  show(f);
+  function changed(){show(f);save(name,f.value);}
+  f.addEventListener('input',changed);
+  f.addEventListener('change',changed);
+});
+all('[data-choices]').forEach(function(list){
+  var name=list.getAttribute('data-choices'),v=state[name],boxes=all('input',list);
+  if(Array.isArray(v))boxes.forEach(function(b,i){b.checked=v.indexOf(i)>=0;});
+  list.addEventListener('change',function(){
+    var on=[];
+    boxes.forEach(function(b,i){if(b.checked)on.push(i);});
+    save(name,on);
+  });
+});
+function refresh(){fields.forEach(show);}
+window.addEventListener('resize',refresh);
+window.addEventListener('beforeprint',refresh);
+all('button[data-print]').forEach(function(b){b.addEventListener('click',function(){refresh();window.print();});});
+})();
+</script>
+</body>
+</html>

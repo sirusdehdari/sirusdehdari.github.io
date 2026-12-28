@@ -284,7 +284,7 @@
 <span id="cb7-4"><a href="" aria-label="4"></a>  <span class="at">range =</span> <span class="fu">sapply</span>(vars, <span class="cf">function</span>(x) <span class="fu">max</span>(x) <span class="sc">-</span> <span class="fu">min</span>(x))</span>
 <span id="cb7-5"><a href="" aria-label="5"></a>)</span>
 <span id="cb7-6"><a href="" aria-label="6"></a><span class="fu">round</span>(desc, <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>You get a single cell with the row and column names: <code>desc["share_young", "mean"]</code> gives the mean of the share of young people.</p>
+<p><code>round()</code> only changes what is shown; <code>desc</code> itself keeps all decimals. You get a single cell, unrounded, with the row and column names: <code>desc["share_young", "mean"]</code>.</p>
 </section>
 <section id="saving-the-table" class="slide level2">
 <h2>Saving the table</h2>
@@ -292,7 +292,7 @@
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a><span class="fu">library</span>(stargazer)</span>
 <span id="cb8-2"><a href="" aria-label="2"></a><span class="fu">stargazer</span>(<span class="fu">round</span>(desc, <span class="dv">2</span>), <span class="at">type =</span> <span class="st">"html"</span>, <span class="at">summary =</span> <span class="cn">FALSE</span>,</span>
 <span id="cb8-3"><a href="" aria-label="3"></a>          <span class="at">out =</span> <span class="st">"descriptive.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The file ends up in the working directory and appears under <strong>Files</strong>. In the assignment, choose <strong>Add</strong> when it asks whether the file should be added to your submission. In your own work, open the HTML file in a web browser and copy the table into Word.</p>
+<p>The file ends up in the working directory and appears under <strong>Files</strong>. In the assignment, choose <strong>Add</strong> (<strong>Lägg till</strong> in the Swedish assignment) when it asks whether the file should be added to your submission. In your own work, open the HTML file in a web browser and copy the table into Word.</p>
 </section>
 <section id="scatter-plot" class="slide level2">
 <h2>Scatter plot</h2>
@@ -310,7 +310,7 @@
 </section>
 <section id="saving-the-plot-as-an-image" class="slide level2">
 <h2>Saving the plot as an image</h2>
-<p>To save a plot, first open an image file, then draw, and finally close the file:</p>
+<p>To save a plot, first open an image file, then draw, and finally close the file. In the assignment, select all four lines and run them together; otherwise the plot does not end up in the file:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-label="1"></a><span class="fu">png</span>(<span class="st">"plot_unemployment.png"</span>)</span>
 <span id="cb11-2"><a href="" aria-label="2"></a><span class="fu">plot</span>(turnout <span class="sc">~</span> share_unemployed, <span class="at">data =</span> muni)</span>
 <span id="cb11-3"><a href="" aria-label="3"></a><span class="fu">abline</span>(<span class="fu">lm</span>(turnout <span class="sc">~</span> share_unemployed, <span class="at">data =</span> muni))</span>
@@ -334,6 +334,17 @@
 <li><strong>Multiple R-squared</strong> is R²: the share of the variation in turnout that the model explains, here 0.23.</li>
 </ul>
 </section>
+<section id="finding-the-slope-in-the-output" class="slide level2">
+<h2>Finding the slope in the output</h2>
+<p>The table of coefficients has one row per variable. You can also get only the table:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a><span class="fu">summary</span>(m1)<span class="sc">$</span>coefficients</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>The first row is always <strong>(Intercept)</strong>. It is not the slope, even though it comes first.</li>
+<li>The slope is on the row with the name of the independent variable, here <code>share_unemployed</code>, in the column <strong>Estimate</strong>.</li>
+<li>A minus sign is part of the number. Without it the relationship goes in the wrong direction.</li>
+<li>If the row has the name of the <em>dependent</em> variable, the model is reversed: change places around <code>~</code>.</li>
+</ul>
+</section>
 <section id="interpreting-the-coefficient-in-words" class="slide level2">
 <h2>Interpreting the coefficient in words</h2>
 <p>A coefficient is interpreted in the units of the variables. Both turnout and the share of unemployed are measured in percent, so the coefficient −0.52 means:</p>
@@ -342,22 +353,64 @@
 </blockquote>
 <p>This is an association and not necessarily an effect. Municipalities with many unemployed people may differ from other municipalities in many other ways that also affect turnout. How to control for such differences is the topic of workshop 4.</p>
 </section>
+<section id="how-well-does-the-model-fit" class="slide level2">
+<h2>How well does the model fit?</h2>
+<p>The last lines of <code>summary(m1)</code> show how well the model fits the data. The measure used in this course is R²:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-label="1"></a><span class="fu">summary</span>(m1)<span class="sc">$</span>r.squared    <span class="co"># R²</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong>R²</strong> is the share of the variation in turnout that the model explains, between 0 and 1.</li>
+</ul>
+<p>The output also shows “Residual standard error”, which is not used in this course.</p>
+<p>A small p-value does not mean a good fit. With many observations, even a model that explains very little can have a clearly significant slope.</p>
+</section>
 <section id="single-values-from-the-model" class="slide level2">
 <h2>Single values from the model</h2>
 <p>You often need a single number from the model, for example to write it in your text:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a><span class="fu">coef</span>(m1)                          <span class="co"># all coefficients</span></span>
-<span id="cb13-2"><a href="" aria-label="2"></a><span class="fu">coef</span>(m1)[[<span class="st">"share_unemployed"</span>]]    <span class="co"># only the slope</span></span>
-<span id="cb13-3"><a href="" aria-label="3"></a><span class="fu">summary</span>(m1)<span class="sc">$</span>r.squared             <span class="co"># R²</span></span>
-<span id="cb13-4"><a href="" aria-label="4"></a><span class="fu">nobs</span>(m1)                          <span class="co"># number of observations in the model</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="" aria-label="1"></a><span class="fu">coef</span>(m1)                          <span class="co"># all coefficients</span></span>
+<span id="cb15-2"><a href="" aria-label="2"></a><span class="fu">coef</span>(m1)[[<span class="st">"share_unemployed"</span>]]    <span class="co"># only the slope</span></span>
+<span id="cb15-3"><a href="" aria-label="3"></a><span class="fu">summary</span>(m1)<span class="sc">$</span>r.squared             <span class="co"># R²</span></span>
+<span id="cb15-4"><a href="" aria-label="4"></a><span class="fu">nobs</span>(m1)                          <span class="co"># number of observations in the model</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>nobs()</code> matters when the data have missing values: <code>lm()</code> skips rows where any of the model’s variables is missing, so the model can have fewer observations than the dataset.</p>
 </section>
 <section id="regression-table" class="slide level2">
 <h2>Regression table</h2>
 <p>stargazer makes a regression table with one column per model:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-label="1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(turnout <span class="sc">~</span> share_young, <span class="at">data =</span> muni)</span>
-<span id="cb14-2"><a href="" aria-label="2"></a><span class="fu">stargazer</span>(m1, m2, <span class="at">type =</span> <span class="st">"text"</span>)</span>
-<span id="cb14-3"><a href="" aria-label="3"></a><span class="fu">stargazer</span>(m1, m2, <span class="at">type =</span> <span class="st">"html"</span>, <span class="at">out =</span> <span class="st">"regressions.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-label="1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">lm</span>(turnout <span class="sc">~</span> share_young, <span class="at">data =</span> muni)</span>
+<span id="cb16-2"><a href="" aria-label="2"></a><span class="fu">stargazer</span>(m1, m2, <span class="at">type =</span> <span class="st">"text"</span>)</span>
+<span id="cb16-3"><a href="" aria-label="3"></a><span class="fu">stargazer</span>(m1, m2, <span class="at">type =</span> <span class="st">"html"</span>, <span class="at">out =</span> <span class="st">"regressions.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>With <code>type = "text"</code> you see the table directly in the console, and with <code>type = "html"</code> and <code>out</code> you save it as a file. The table shows the coefficients with standard errors in parentheses, stars for significance, and the number of observations and R² for each model.</p>
+</section>
+<section id="stars-and-decimals-in-the-two-tables" class="slide level2">
+<h2>Stars and decimals in the two tables</h2>
+<p><code>summary()</code> and stargazer do not use the stars in the same way:</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th></th>
+<th><code>summary()</code></th>
+<th>stargazer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>*</code></td>
+<td>p &lt; 0.05</td>
+<td>p &lt; 0.1</td>
+</tr>
+<tr class="even">
+<td><code>**</code></td>
+<td>p &lt; 0.01</td>
+<td>p &lt; 0.05</td>
+</tr>
+<tr class="odd">
+<td><code>***</code></td>
+<td>p &lt; 0.001</td>
+<td>p &lt; 0.01</td>
+</tr>
+</tbody>
+</table>
+<p>One star in a stargazer table is therefore not enough for significance at the 5 percent level. The limits are printed below each table.</p>
+<p>stargazer also rounds to three decimals. When you need the exact number, take it from <code>summary()</code> or <code>coef()</code>.</p>
 </section>
 <section id="exercises" class="slide level2">
 <h2>Exercises</h2>

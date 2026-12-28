@@ -232,7 +232,7 @@
 </section>
 <section id="read-todays-data" class="slide level2">
 <h2>Read today’s data</h2>
-<p>We continue with the voter survey from workshop 1: 300 fictional respondents with information on, among other things, sex, year of birth, education, party preference and income. If you work in RStudio, put the file in the project folder.</p>
+<p>We continue with the voter survey from workshop 1: 300 fictional respondents with information on, among other things, gender, year of birth, education, party preference and income. If you work in RStudio, put the file in the project folder.</p>
 <p><a href="../shared/data/survey.csv" class="data-link" download="survey.csv">Download survey.csv</a></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-label="1"></a>survey <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"survey.csv"</span>)</span>
 <span id="cb1-2"><a href="" aria-label="2"></a><span class="fu">str</span>(survey)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -280,7 +280,7 @@
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-label="1"></a><span class="fu">table</span>(survey<span class="sc">$</span>party)</span>
 <span id="cb2-2"><a href="" aria-label="2"></a><span class="fu">table</span>(survey<span class="sc">$</span>educ3)</span>
 <span id="cb2-3"><a href="" aria-label="3"></a><span class="fu">table</span>(survey<span class="sc">$</span>female, survey<span class="sc">$</span>year)    <span class="co"># counts for each combination</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>With two variables in <code>table()</code> you get a cross-table with the number of observations in each combination, here sex and survey year. We will calculate shares in different groups later.</p>
+<p>With two variables in <code>table()</code> you get a cross-table with the number of observations in each combination, here gender and survey year. We will calculate shares in different groups later.</p>
 </section>
 <section id="mean-and-median" class="slide level2">
 <h2>Mean and median</h2>
@@ -297,7 +297,7 @@
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a><span class="fu">table</span>(survey<span class="sc">$</span>party)</span>
 <span id="cb4-2"><a href="" aria-label="2"></a><span class="fu">which.max</span>(<span class="fu">table</span>(survey<span class="sc">$</span>party))          <span class="co"># where the largest count is</span></span>
 <span id="cb4-3"><a href="" aria-label="3"></a><span class="fu">names</span>(<span class="fu">which.max</span>(<span class="fu">table</span>(survey<span class="sc">$</span>party)))   <span class="co"># only the category's name</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Read the last line from the inside out: <code>table()</code> counts, <code>which.max()</code> finds the largest count and <code>names()</code> gives the name of that category. In the data V is the most common, with 55 respondents. Always check that the mode is not an answer such as “No answer”.</p>
+<p>Read the last line from the inside out: <code>table()</code> counts, <code>which.max()</code> finds the largest count and <code>names()</code> gives the name of that category. In the data S is the most common, with 79 respondents. Always check that the mode is not an answer such as “No answer”.</p>
 </section>
 <section id="the-share-for-a-01-variable" class="slide level2">
 <h2>The share for a 0/1 variable</h2>
@@ -354,9 +354,10 @@
 </tr>
 </tbody>
 </table>
-<p>A comparison gives <code>TRUE</code> or <code>FALSE</code> for each observation. The sum of a comparison is the number of <code>TRUE</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a><span class="fu">head</span>(survey<span class="sc">$</span>age <span class="sc">&gt;</span> <span class="dv">65</span>)</span>
-<span id="cb7-2"><a href="" aria-label="2"></a><span class="fu">sum</span>(survey<span class="sc">$</span>age <span class="sc">&gt;</span> <span class="dv">65</span>)    <span class="co"># the number who are over 65</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>A comparison gives <code>TRUE</code> or <code>FALSE</code> for each observation. <code>sum()</code> adds up numbers. It counts <code>TRUE</code> as 1 and <code>FALSE</code> as 0, so the sum of a comparison is the number of <code>TRUE</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a><span class="fu">sum</span>(<span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">5</span>))         <span class="co"># 10</span></span>
+<span id="cb7-2"><a href="" aria-label="2"></a><span class="fu">head</span>(survey<span class="sc">$</span>age <span class="sc">&gt;</span> <span class="dv">65</span>)</span>
+<span id="cb7-3"><a href="" aria-label="3"></a><span class="fu">sum</span>(survey<span class="sc">$</span>age <span class="sc">&gt;</span> <span class="dv">65</span>)    <span class="co"># the number who are over 65</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="indicator-variables-with-ifelse" class="slide level2">
 <h2>Indicator variables with <code>ifelse()</code></h2>
@@ -365,9 +366,9 @@
 <span id="cb8-2"><a href="" aria-label="2"></a><span class="fu">mean</span>(survey<span class="sc">$</span>high_educ)                   <span class="co"># the share with high education</span></span>
 <span id="cb8-3"><a href="" aria-label="3"></a><span class="fu">table</span>(survey<span class="sc">$</span>educ3, survey<span class="sc">$</span>high_educ)    <span class="co"># check</span></span>
 <span id="cb8-4"><a href="" aria-label="4"></a></span>
-<span id="cb8-5"><a href="" aria-label="5"></a>survey<span class="sc">$</span>left <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(survey<span class="sc">$</span>party <span class="sc">==</span> <span class="st">"V"</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
-<span id="cb8-6"><a href="" aria-label="6"></a><span class="fu">mean</span>(survey<span class="sc">$</span>left)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Always check a new variable with a cross-table against the old one: everyone with <code>educ3</code> equal to 3 should have <code>high_educ</code> equal to 1, and everyone else 0. The variable <code>left</code> is 1 for respondents who prefer the Left Party, V.</p>
+<span id="cb8-5"><a href="" aria-label="5"></a>survey<span class="sc">$</span>socdem <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(survey<span class="sc">$</span>party <span class="sc">==</span> <span class="st">"S"</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb8-6"><a href="" aria-label="6"></a><span class="fu">mean</span>(survey<span class="sc">$</span>socdem)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Always check a new variable with a cross-table against the old one: everyone with <code>educ3</code> equal to 3 should have <code>high_educ</code> equal to 1, and everyone else 0. The variable <code>socdem</code> is 1 for respondents who prefer the Social Democrats (S).</p>
 </section>
 <section id="recoding-to-missing-values" class="slide level2">
 <h2>Recoding to missing values</h2>
@@ -380,77 +381,102 @@
 <section id="the-order-matters" class="slide level2">
 <h2>The order matters</h2>
 <p>If you make the indicator variable <strong>after</strong> the recoding, it is also <code>NA</code> for those who did not answer. <code>mean(..., na.rm = TRUE)</code> then calculates the share among those who did answer.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-label="1"></a>survey<span class="sc">$</span>left <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(survey<span class="sc">$</span>party <span class="sc">==</span> <span class="st">"V"</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
-<span id="cb10-2"><a href="" aria-label="2"></a><span class="fu">mean</span>(survey<span class="sc">$</span>left, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Before the recoding the share was 0.18: 55 of all 300. After the recoding it is 0.21: 55 of the 256 who named a party. Both can be correct depending on the question, so think about which group you want the share for, and say so in your text.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-label="1"></a>survey<span class="sc">$</span>socdem <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(survey<span class="sc">$</span>party <span class="sc">==</span> <span class="st">"S"</span>, <span class="dv">1</span>, <span class="dv">0</span>)</span>
+<span id="cb10-2"><a href="" aria-label="2"></a><span class="fu">mean</span>(survey<span class="sc">$</span>socdem, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Before the recoding the share was 0.26: 79 of all 300. After the recoding it is 0.31: 79 of the 256 who named a party. Both can be correct depending on the question, so think about which group you want the share for, and say so in your text.</p>
 </section>
 <section id="shares-in-subgroups" class="slide level2">
 <h2>Shares in subgroups</h2>
 <p>With square brackets you pick out the values where a condition is true. The mean of a 0/1 variable in a subgroup is the share in that group:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-label="1"></a><span class="fu">mean</span>(survey<span class="sc">$</span>left[survey<span class="sc">$</span>year <span class="sc">==</span> <span class="dv">2022</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)     <span class="co"># in 2022</span></span>
-<span id="cb11-2"><a href="" aria-label="2"></a><span class="fu">mean</span>(survey<span class="sc">$</span>left[survey<span class="sc">$</span>female <span class="sc">==</span> <span class="dv">1</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)      <span class="co"># among women</span></span>
-<span id="cb11-3"><a href="" aria-label="3"></a><span class="fu">mean</span>(survey<span class="sc">$</span>left[survey<span class="sc">$</span>female <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> survey<span class="sc">$</span>year <span class="sc">==</span> <span class="dv">2022</span>],</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-label="1"></a><span class="fu">mean</span>(survey<span class="sc">$</span>socdem[survey<span class="sc">$</span>year <span class="sc">==</span> <span class="dv">2022</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)   <span class="co"># in 2022</span></span>
+<span id="cb11-2"><a href="" aria-label="2"></a><span class="fu">mean</span>(survey<span class="sc">$</span>socdem[survey<span class="sc">$</span>female <span class="sc">==</span> <span class="dv">1</span>], <span class="at">na.rm =</span> <span class="cn">TRUE</span>)    <span class="co"># among women</span></span>
+<span id="cb11-3"><a href="" aria-label="3"></a><span class="fu">mean</span>(survey<span class="sc">$</span>socdem[survey<span class="sc">$</span>female <span class="sc">==</span> <span class="dv">1</span> <span class="sc">&amp;</span> survey<span class="sc">$</span>year <span class="sc">==</span> <span class="dv">2022</span>],</span>
 <span id="cb11-4"><a href="" aria-label="4"></a>     <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>This is called a conditional share: the share given that the person belongs to a certain group. The last line gives the share of Left Party supporters among women who answered in 2022.</p>
+<p>This is called a conditional share: the share given that the person belongs to a certain group. The last line gives the share who prefer the Social Democrats among women who answered in 2022.</p>
 </section>
 <section id="subsets-with-subset" class="slide level2">
 <h2>Subsets with <code>subset()</code></h2>
 <p><code>subset()</code> gives all rows that meet a condition, as a new dataset with the same variables:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="" aria-label="1"></a>survey22 <span class="ot">&lt;-</span> <span class="fu">subset</span>(survey, year <span class="sc">==</span> <span class="dv">2022</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(left))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="" aria-label="1"></a>survey22 <span class="ot">&lt;-</span> <span class="fu">subset</span>(survey, year <span class="sc">==</span> <span class="dv">2022</span> <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(socdem))</span>
 <span id="cb12-2"><a href="" aria-label="2"></a><span class="fu">nrow</span>(survey22)</span>
-<span id="cb12-3"><a href="" aria-label="3"></a><span class="fu">mean</span>(survey22<span class="sc">$</span>left)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>!is.na(left)</code> means “where left is not missing”. Inside <code>subset()</code> you write the variable names without <code>survey$</code>, since the dataset is already given. The new dataset has 128 respondents.</p>
+<span id="cb12-3"><a href="" aria-label="3"></a><span class="fu">mean</span>(survey22<span class="sc">$</span>socdem)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>!is.na(socdem)</code> means “where socdem is not missing”. Inside <code>subset()</code> you write the variable names without <code>survey$</code>, since the dataset is already given. The new dataset has 128 respondents.</p>
 </section>
 <section id="naming-categories" class="slide level2">
 <h2>Naming categories</h2>
 <p>Numbers such as 0/1 or 1–3 are hard to read in a table. With <code>factor()</code> you give the values names:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a>survey<span class="sc">$</span>sex <span class="ot">&lt;-</span> <span class="fu">factor</span>(survey<span class="sc">$</span>female, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
-<span id="cb13-2"><a href="" aria-label="2"></a>                     <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Man"</span>, <span class="st">"Woman"</span>))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a>survey<span class="sc">$</span>gender <span class="ot">&lt;-</span> <span class="fu">factor</span>(survey<span class="sc">$</span>female, <span class="at">levels =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb13-2"><a href="" aria-label="2"></a>                        <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Man"</span>, <span class="st">"Woman"</span>))</span>
 <span id="cb13-3"><a href="" aria-label="3"></a>survey<span class="sc">$</span>educ <span class="ot">&lt;-</span> <span class="fu">factor</span>(survey<span class="sc">$</span>educ3, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>,</span>
 <span id="cb13-4"><a href="" aria-label="4"></a>                      <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Low"</span>, <span class="st">"Medium"</span>, <span class="st">"High"</span>))</span>
-<span id="cb13-5"><a href="" aria-label="5"></a><span class="fu">table</span>(survey<span class="sc">$</span>sex, survey<span class="sc">$</span>educ)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-5"><a href="" aria-label="5"></a><span class="fu">table</span>(survey<span class="sc">$</span>gender, survey<span class="sc">$</span>educ)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>levels</code> are the values in the data and <code>labels</code> the names they should get, in the same order. The original variable is kept, so you can still calculate with <code>female</code> and <code>educ3</code>.</p>
 </section>
 <section id="cross-tables-with-tapply" class="slide level2">
 <h2>Cross-tables with <code>tapply()</code></h2>
 <p><code>tapply()</code> calculates a measure for each group. With two groupings in a <code>list()</code>, the result is a cross-table:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-label="1"></a>tab <span class="ot">&lt;-</span> <span class="fu">tapply</span>(survey<span class="sc">$</span>left, <span class="fu">list</span>(survey<span class="sc">$</span>sex, survey<span class="sc">$</span>educ), mean,</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-label="1"></a>tab <span class="ot">&lt;-</span> <span class="fu">tapply</span>(survey<span class="sc">$</span>socdem, <span class="fu">list</span>(survey<span class="sc">$</span>gender, survey<span class="sc">$</span>educ), mean,</span>
 <span id="cb14-2"><a href="" aria-label="2"></a>              <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb14-3"><a href="" aria-label="3"></a><span class="fu">round</span>(tab, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The rows are the first variable in <code>list()</code> and the columns the second. Each cell is the share of Left Party supporters in that group, for example among women with low education. <code>round(tab, 3)</code> rounds to three decimals.</p>
+<p>The rows are the first variable in <code>list()</code> and the columns the second. Each cell is the share who prefer the Social Democrats in that group, for example among women with low education. <code>round(tab, 3)</code> rounds to three decimals.</p>
+<p>To see whether the two variables interact, compare the difference between women and men in each column. If it is about the same at every level of education, the effect of gender does not depend on education; if it differs clearly, it does, and that is called an interaction.</p>
 </section>
 <section id="saving-a-table-with-stargazer" class="slide level2">
 <h2>Saving a table with stargazer</h2>
-<p>The course uses the package <strong>stargazer</strong> for all tables, and the same command works later in your thesis:</p>
+<p>The course uses the package <strong>stargazer</strong> for all tables, and the same command works later in your thesis. With <code>type = "text"</code> you see the table in the console:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="" aria-label="1"></a><span class="fu">library</span>(stargazer)</span>
-<span id="cb15-2"><a href="" aria-label="2"></a><span class="fu">stargazer</span>(<span class="fu">round</span>(tab, <span class="dv">3</span>), <span class="at">type =</span> <span class="st">"html"</span>, <span class="at">summary =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb15-3"><a href="" aria-label="3"></a>          <span class="at">out =</span> <span class="st">"table_practice.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>type = "html"</code> makes a table that web browsers and Word can read. <code>summary = FALSE</code> says that it is a finished table that should be printed as it is, and <code>out</code> is the file name. The file ends up in the working directory and appears under <strong>Files</strong>. The output in the console is the table’s HTML code.</p>
+<span id="cb15-2"><a href="" aria-label="2"></a><span class="fu">stargazer</span>(<span class="fu">round</span>(tab, <span class="dv">3</span>), <span class="at">type =</span> <span class="st">"text"</span>, <span class="at">summary =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>summary = FALSE</code> says that it is a finished table that should be printed as it is. With <code>type = "html"</code> and a file name in <code>out</code>, you save it as a file that web browsers and Word can read:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-label="1"></a><span class="fu">stargazer</span>(<span class="fu">round</span>(tab, <span class="dv">3</span>), <span class="at">type =</span> <span class="st">"html"</span>, <span class="at">summary =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb16-2"><a href="" aria-label="2"></a>          <span class="at">out =</span> <span class="st">"table_practice.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The file ends up in the working directory and appears under <strong>Files</strong>. The output in the console is the table’s HTML code.</p>
 </section>
 <section id="the-table-in-the-assignment-and-in-word" class="slide level2">
 <h2>The table in the assignment and in Word</h2>
-<p><strong>In the assignment:</strong> when you have saved a file, the assignment asks whether it should be added to your submission. Choose <strong>Add</strong>. The file also appears under <strong>Files and attachments</strong> and is included in what you hand in.</p>
+<p><strong>In the assignment:</strong> when you have saved a file, the assignment asks whether it should be added to your submission. Choose <strong>Add</strong> (<strong>Lägg till</strong> in the Swedish assignment). The file also appears under <strong>Files and attachments</strong> and is included in what you hand in.</p>
 <p><strong>In your own work:</strong> open the HTML file in a web browser, select the table and copy it into Word. If you open the file directly in Word, letters such as å, ä and ö can be shown incorrectly.</p>
-<p><strong>Here in the panel:</strong> click the file name under <strong>Files</strong> to open the table. If you would rather see the table in the console, use <code>type = "text"</code> and remove <code>out</code>.</p>
+<p><strong>Here in the panel:</strong> save the table under a new name, now with a title. Click the file name under <strong>Files</strong> to open it.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="" aria-label="1"></a><span class="fu">stargazer</span>(<span class="fu">round</span>(tab, <span class="dv">3</span>), <span class="at">type =</span> <span class="st">"html"</span>, <span class="at">summary =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb17-2"><a href="" aria-label="2"></a>          <span class="at">title =</span> <span class="st">"Share who prefer S"</span>, <span class="at">out =</span> <span class="st">"table_socdem.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="random-sample" class="slide level2">
 <h2>Random sample</h2>
 <p><code>sample()</code> draws at random. To get the same sample every time you run the script, first set a starting value for the random numbers with <code>set.seed()</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
-<span id="cb16-2"><a href="" aria-label="2"></a>n_draw <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fl">0.20</span> <span class="sc">*</span> <span class="fu">nrow</span>(survey22))      <span class="co"># 20 percent of the rows</span></span>
-<span id="cb16-3"><a href="" aria-label="3"></a>my_sample <span class="ot">&lt;-</span> survey22[<span class="fu">sample</span>(<span class="fu">nrow</span>(survey22), n_draw), ]</span>
-<span id="cb16-4"><a href="" aria-label="4"></a><span class="fu">nrow</span>(my_sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="" aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb18-2"><a href="" aria-label="2"></a>n_draw <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fl">0.20</span> <span class="sc">*</span> <span class="fu">nrow</span>(survey22))      <span class="co"># 20 percent of the rows</span></span>
+<span id="cb18-3"><a href="" aria-label="3"></a>my_sample <span class="ot">&lt;-</span> survey22[<span class="fu">sample</span>(<span class="fu">nrow</span>(survey22), n_draw), ]</span>
+<span id="cb18-4"><a href="" aria-label="4"></a><span class="fu">nrow</span>(my_sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>sample()</code> picks <code>n_draw</code> of the row numbers at random, and <code>survey22[row numbers, ]</code> takes those rows with all columns. With the same starting value, everyone gets the same 26 respondents.</p>
+<p><code>survey22</code> is the subset from the slide on <code>subset()</code>: the respondents of 2022 who have a value on <code>socdem</code>. Make such a subset first, so that only the people the question is about can be drawn and <code>nrow()</code> counts only them.</p>
+</section>
+<section id="the-same-sample-every-time" class="slide level2">
+<h2>The same sample every time</h2>
+<p>The seed decides where R starts in its sequence of random numbers, so anyone who runs your script gets the same sample as you. Here five numbers between 1 and 100 are drawn twice with the same seed:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="" aria-label="1"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb19-2"><a href="" aria-label="2"></a><span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="dv">5</span>)    <span class="co"># 31 79 51 14 67</span></span>
+<span id="cb19-3"><a href="" aria-label="3"></a><span class="fu">set.seed</span>(<span class="dv">123</span>)</span>
+<span id="cb19-4"><a href="" aria-label="4"></a><span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="dv">5</span>)    <span class="co"># the same five numbers</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Without <code>set.seed()</code>, R continues from where it stopped, so every draw is different. Each time you run this line you get five new numbers:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="" aria-label="1"></a><span class="fu">sample</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">100</span>, <span class="dv">5</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You can write any whole number in <code>set.seed()</code>. Another number gives another sample, but the same one every time you use that number.</p>
 </section>
 <section id="confidence-interval-for-a-share" class="slide level2">
 <h2>Confidence interval for a share</h2>
 <p>A 95 percent confidence interval for a share is the share plus and minus 1.96 standard errors:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="" aria-label="1"></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(my_sample)</span>
-<span id="cb17-2"><a href="" aria-label="2"></a>p <span class="ot">&lt;-</span> <span class="fu">mean</span>(my_sample<span class="sc">$</span>left)</span>
-<span id="cb17-3"><a href="" aria-label="3"></a>se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> n)     <span class="co"># the standard error of a share</span></span>
-<span id="cb17-4"><a href="" aria-label="4"></a><span class="fu">c</span>(p <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se, p <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se)</span>
-<span id="cb17-5"><a href="" aria-label="5"></a><span class="fu">mean</span>(survey22<span class="sc">$</span>left)             <span class="co"># the share in the whole dataset</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In the sample the share is 0.23, and the interval goes from 0.07 to 0.39. The share in the whole dataset, 0.19, lies within the interval. Draw the sample again with a larger share of the rows and see how the interval gets narrower.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="" aria-label="1"></a>n <span class="ot">&lt;-</span> <span class="fu">nrow</span>(my_sample)</span>
+<span id="cb21-2"><a href="" aria-label="2"></a>p <span class="ot">&lt;-</span> <span class="fu">mean</span>(my_sample<span class="sc">$</span>socdem)</span>
+<span id="cb21-3"><a href="" aria-label="3"></a>se <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p) <span class="sc">/</span> n)     <span class="co"># the standard error of a share</span></span>
+<span id="cb21-4"><a href="" aria-label="4"></a><span class="fu">c</span>(p <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se, p <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se)</span>
+<span id="cb21-5"><a href="" aria-label="5"></a><span class="fu">mean</span>(survey22<span class="sc">$</span>socdem)           <span class="co"># the share in the whole dataset</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In the sample the share is 0.27, and the interval goes from 0.10 to 0.44. The share in the whole dataset, 0.33, lies within the interval. Draw the sample again with a larger share of the rows and see how the interval gets narrower.</p>
+</section>
+<section id="the-interval-is-an-approximation" class="slide level2">
+<h2>The interval is an approximation</h2>
+<p>The number 1.96 is an approximation of the critical t value, and it works well when the sample is large. For a given sample size you get the exact critical value with <code>qt()</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="" aria-label="1"></a><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> n <span class="sc">-</span> <span class="dv">1</span>)      <span class="co"># 2.06 with 26 respondents</span></span>
+<span id="cb22-2"><a href="" aria-label="2"></a><span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> <span class="dv">1000</span> <span class="sc">-</span> <span class="dv">1</span>)   <span class="co"># 1.96 with 1,000 respondents</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>0.975</code> leaves 2.5 percent in each tail, which together makes 5 percent, and <code>df</code> is the degrees of freedom, the number of observations minus 1. The course uses 1.96.</p>
+<p>With a small sample and a share close to 0, the lower limit can come out below 0. A share cannot be negative: the formula works poorly when few people in the sample have the value 1.</p>
 </section>
 <section id="exercises" class="slide level2">
 <h2>Exercises</h2>
@@ -458,7 +484,7 @@
 <li>Which measure of central tendency fits <code>interest</code>, <code>party</code> and <code>tv_hours</code>? Calculate it.</li>
 <li>Create an indicator for being born before 1960. How large is the share?</li>
 <li>Recode “No answer” to <code>NA</code>, create an indicator for M, and calculate the share for M among women and among men.</li>
-<li>Make a cross-table with the share for M by sex and year, and save it with stargazer.</li>
+<li>Make a cross-table with the share for M by gender and year, and save it with stargazer.</li>
 <li>Draw a sample of 30 percent and calculate a confidence interval for the share for M.</li>
 </ol>
 

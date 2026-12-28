@@ -716,6 +716,58 @@ html:not(.rp-open) .rp-openbtn {
   transition: box-shadow 0.2s;
 }
 
+/* ===== KNAPPARNA TO SCRIPT OCH COPY: början (se blocket med samma namn i rpanel.js) ===== */
+.reveal .rp-btnrow {
+  position: absolute;
+  top: 0.18em;
+  right: 0.25em;
+  z-index: 2;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.15em;
+}
+.reveal .rp-btnrow .rp-runblock {
+  position: static;
+  white-space: nowrap;
+}
+.reveal .rp-btnrow .rp-runblock:not(:first-child) {
+  color: #55606d;
+}
+.reveal .rp-btnrow .rp-runblock:not(:first-child):hover {
+  background: #e7edf4;
+  border-color: #8fa6bf;
+}
+.reveal .rp-btnrow .rp-runblock:focus-visible {
+  outline: 2px solid #276dc3;
+  outline-offset: 1px;
+}
+/* Copy: bara en ikon, mindre än de andra två. */
+.reveal .rp-btnrow .rp-copy {
+  padding: 0.15em;
+}
+.reveal .rp-btnrow .rp-copy svg {
+  width: 1.05em;
+  height: 1.05em;
+}
+/* Besked till skärmläsare, syns inte. */
+.reveal .rp-said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* Quartos egen kopieringsknapp behövs inte bredvid Copy. */
+.reveal .rp-hastools .code-copy-button {
+  display: none !important;
+}
+.reveal .slides .rp-longfirst pre code {
+  padding-top: 1.75em;
+}
+/* ===== KNAPPARNA TO SCRIPT OCH COPY: slut ===== */
+
 /* Smal skärm (mobil): panelen läggs över bilderna när den visas. */
 @media (max-width: 799px) {
   .rp {

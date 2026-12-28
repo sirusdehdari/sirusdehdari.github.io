@@ -14,7 +14,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quantitative Methods | Sirus H. Dehdari</title>
-  <meta name="description" content="Lecture slides and written assignments for Quantitative Methods, a course for political science students at Stockholm University, available in Swedish and English." />
+  <meta name="description" content="Lecture slides, R workshops and assignments for Quantitative Methods, a course for political science students at Stockholm University, available in Swedish and English." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -122,8 +122,8 @@
     .link-card:hover .link-card-arrow {
       transform: translateX(4px);
     }
-    /* Top-level grouping by material type (Lecture Slides / Written
-       Assignments), each containing one links-section per language. */
+    /* Top-level grouping by material type (Lecture Slides, Assignments
+       and so on), each containing one links-section per language. */
     .content-group + .content-group {
       margin-top: 72px;
     }
@@ -188,7 +188,7 @@
       <div class="page-hero-inner fade-up">
         <span class="page-eyebrow">Department of Political Science &middot; Stockholm University</span>
         <h1 class="page-title">Quantitative Methods</h1>
-        <p class="page-subtitle">Bachelor-level instruction in quantitative research methods for political scientists, covering descriptive statistics, statistical inference, and bivariate and multiple regression analysis. Lecture slides and written assignments are available in Swedish and English below. Readings and exam information remain on Canvas.</p>
+        <p class="page-subtitle">Bachelor-level instruction in quantitative research methods for political scientists, covering descriptive statistics, statistical inference, and bivariate and multiple regression analysis. Lecture slides, problem sets and information about the assignments are available in Swedish and English below. The R workshops are in English. Readings and exam information remain on Canvas.</p>
       </div>
     </div>
   </section>
@@ -361,47 +361,52 @@
         </div>
       </div>
 
-      <!-- ===== WRITTEN ASSIGNMENTS ===== -->
-      <div class="content-group">
-        <h2 class="content-group-title">Written Assignments</h2>
+      <!-- ===== ASSIGNMENTS ===== -->
+      <div class="content-group" id="assignments">
+        <h2 class="content-group-title">Assignments</h2>
+
+        <!-- assignments:start (the cards are built by reserv-assignment.ps1; do not edit them by hand) -->
 
         <!-- Swedish -->
         <div class="links-section">
           <div class="links-section-heading reveal">
             <h3>Svenska</h3>
-            <p>Öppnas i webbläsaren.</p>
+            <p>Inlämningarna görs i inlämningsportalen i webbläsaren. R ingår och inget behöver installeras.</p>
           </div>
 
-          <a href="sv/WA3_sv.html" target="_blank" rel="noopener" class="link-card reveal">
+          <a href="sv/assignment1/" target="_blank" rel="noopener" class="link-card reveal">
             <div class="link-card-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
             </div>
             <div class="link-card-body">
-              <p class="link-card-title">Written Assignment 3</p>
+              <p class="link-card-title">Inlämning 1 — Analytikeruppdraget</p>
+              <p class="link-card-desc">Mätnivåer, centralmått, nya variabler, tabeller och konfidensintervall med data från en enkät.</p>
             </div>
             <svg class="link-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
             </svg>
           </a>
 
-          <a href="sv/WA4_sv.html" target="_blank" rel="noopener" class="link-card reveal">
+          <a href="sv/assignment2/" target="_blank" rel="noopener" class="link-card reveal">
             <div class="link-card-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
             </div>
             <div class="link-card-body">
-              <p class="link-card-title">Written Assignment 4</p>
+              <p class="link-card-title">Inlämning 2 — Bivariat regression</p>
+              <p class="link-card-desc">Demokrati och högerradikal populism: deskriptiv tabell, spridningsdiagram och regression.</p>
             </div>
             <svg class="link-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
             </svg>
           </a>
 
-          <a href="sv/WA5_sv.html" target="_blank" rel="noopener" class="link-card reveal">
+          <a href="sv/assignment3/" target="_blank" rel="noopener" class="link-card reveal">
             <div class="link-card-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
             </div>
             <div class="link-card-body">
-              <p class="link-card-title">Written Assignment 5</p>
+              <p class="link-card-title">Inlämning 3 — Multipel regression</p>
+              <p class="link-card-desc">Nyhetskonsumtion och valdeltagande: omkodning, multipel regression och regressionstabell.</p>
             </div>
             <svg class="link-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
@@ -413,45 +418,24 @@
         <div class="links-section">
           <div class="links-section-heading reveal">
             <h3>English</h3>
-            <p>Open in your browser.</p>
+            <p>The assignments are done in the assignment portal in your browser. R is included and there is nothing to install.</p>
           </div>
 
-          <a href="en/WA3_eng.html" target="_blank" rel="noopener" class="link-card reveal">
+          <a href="en/assignment1/" target="_blank" rel="noopener" class="link-card reveal">
             <div class="link-card-icon">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
             </div>
             <div class="link-card-body">
-              <p class="link-card-title">Written Assignment 3</p>
-            </div>
-            <svg class="link-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </a>
-
-          <a href="en/WA4_eng.html" target="_blank" rel="noopener" class="link-card reveal">
-            <div class="link-card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-            </div>
-            <div class="link-card-body">
-              <p class="link-card-title">Written Assignment 4</p>
-            </div>
-            <svg class="link-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </a>
-
-          <a href="en/WA5_eng.html" target="_blank" rel="noopener" class="link-card reveal">
-            <div class="link-card-icon">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-            </div>
-            <div class="link-card-body">
-              <p class="link-card-title">Written Assignment 5</p>
+              <p class="link-card-title">Assignment 1 — The Analyst Assignment</p>
+              <p class="link-card-desc">Levels of measurement, central tendency, new variables, tables and confidence intervals.</p>
             </div>
             <svg class="link-card-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
             </svg>
           </a>
         </div>
+
+        <!-- assignments:end -->
       </div>
 
       <!-- ===== PROBLEM SETS ===== -->

@@ -263,7 +263,7 @@
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-label="1"></a><span class="fu">coef</span>(m1)</span>
 <span id="cb5-2"><a href="" aria-label="2"></a><span class="fu">coef</span>(m1)[[<span class="st">"tv_hours"</span>]]</span>
 <span id="cb5-3"><a href="" aria-label="3"></a><span class="fu">round</span>(<span class="fu">coef</span>(m1)[[<span class="st">"tv_hours"</span>]], <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Round only when you write the answer, not in the intermediate steps. Multiply by 100 to get the change in percentage points.</p>
+<p>Round only when you write the answer, not in the intermediate steps. Multiply by 100 to get the change in percentage points: 0.030 is 3 percentage points, not 3 percent. From 32 to 35 percent is an increase of 3 percentage points.</p>
 </section>
 <section id="multiple-regression" class="slide level2">
 <h2>Multiple regression</h2>
@@ -288,13 +288,23 @@
 <li>Which role a variable has is decided by theory and knowledge of the subject, not by R.</li>
 </ul>
 </section>
+<section id="when-the-influence-goes-both-ways" class="slide level2">
+<h2>When the influence goes both ways</h2>
+<p>Sometimes the control variable is both a confounder and a mediator. Suppose you study whether union membership affects voting, and want to control for political engagement:</p>
+<ul>
+<li>engaged people may be more likely to join a union (engagement is a confounder)</li>
+<li>membership may also make people more engaged (engagement is a mediator)</li>
+</ul>
+<p>Without the control, the coefficient may include bias. With the control, part of the real effect may be removed. Neither model gives the whole answer, so show both and say what each one can and cannot tell you.</p>
+<p>It helps to think about time: a variable that was decided before x cannot be a mediator.</p>
+</section>
 <section id="a-table-with-several-models" class="slide level2">
 <h2>A table with several models</h2>
 <p>Put the models in the order you want to compare them: the bivariate model first, then with one control, then with another.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a>m3 <span class="ot">&lt;-</span> <span class="fu">lm</span>(demonstrated <span class="sc">~</span> tv_hours <span class="sc">+</span> interest_re <span class="sc">+</span> female, <span class="at">data =</span> survey)</span>
 <span id="cb8-2"><a href="" aria-label="2"></a><span class="fu">library</span>(stargazer)</span>
 <span id="cb8-3"><a href="" aria-label="3"></a><span class="fu">stargazer</span>(m1, m2, m3, <span class="at">type =</span> <span class="st">"text"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Read the table row by row: the row for <code>tv_hours</code> shows the coefficient in each model side by side. The coefficient is almost the same in <code>m2</code> and <code>m3</code>, so sex barely changes the association. At the bottom are the number of observations and R² for each model.</p>
+<p>Read the table row by row: the row for <code>tv_hours</code> shows the coefficient in each model side by side. The coefficient is almost the same in <code>m2</code> and <code>m3</code>, so gender barely changes the association. At the bottom are the number of observations and R² for each model. If you save several tables, give each its own file name: R replaces an existing file without asking.</p>
 </section>
 <section id="readable-names-in-the-table" class="slide level2">
 <h2>Readable names in the table</h2>
@@ -303,7 +313,7 @@
 <span id="cb9-2"><a href="" aria-label="2"></a>          <span class="at">covariate.labels =</span> <span class="fu">c</span>(<span class="st">"TV watching (hours/week)"</span>,</span>
 <span id="cb9-3"><a href="" aria-label="3"></a>                               <span class="st">"Political interest"</span>, <span class="st">"Woman"</span>),</span>
 <span id="cb9-4"><a href="" aria-label="4"></a>          <span class="at">dep.var.labels =</span> <span class="st">"Has demonstrated"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>The names in <code>covariate.labels</code> must be in the same order as the variables in the table. <strong>In the assignment</strong>, choose <strong>Add</strong> when it asks whether the file should be added to your submission. <strong>In your own work</strong>, open the HTML file in a web browser and copy the table into Word.</p>
+<p>The names in <code>covariate.labels</code> must be in the same order as the variables in the table. <strong>In the assignment</strong>, choose <strong>Add</strong> (<strong>Lägg till</strong> in the Swedish assignment) when it asks whether the file should be added to your submission. <strong>In your own work</strong>, open the HTML file in a web browser and copy the table into Word.</p>
 </section>
 <section id="a-script-from-start-to-finish" class="slide level2">
 <h2>A script from start to finish</h2>

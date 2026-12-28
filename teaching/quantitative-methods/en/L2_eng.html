@@ -2233,7 +2233,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <li>But it’s better at predicting other observations</li>
 <li><strong>Model fit</strong> measures how well the regression line fits the data overall</li>
 <li>The measures are based on the residuals, i.e.&nbsp;the observations’ deviations from the model’s predictions</li>
-<li>The most common fit measures are <span class="math inline">\(R^2\)</span> and <em>Root-MSE</em></li>
+<li>The most common fit measure is <span class="math inline">\(R^2\)</span></li>
 </ul>
 </section>
 <section id="r-squared-r2" class="slide level2">
@@ -2258,28 +2258,6 @@ document.addEventListener("DOMContentLoaded", function () {
 <li><span class="math inline">\(TSS\)</span> (Total Sum of Squares) is the sum of the squared deviations from the sample mean of <span class="math inline">\(Y\)</span></li>
 </ul>
 </section>
-<section id="root-mse" class="slide level2">
-<h2><em>Root-MSE</em></h2>
-<ul>
-<li><em><strong>Root-MSE</strong></em> measures the average deviation from the regression line</li>
-<li>A high value indicates the model doesn’t fit the data very well</li>
-<li>The measure is given in the same unit as the dependent variable</li>
-<li>In the room-temperature example: <em>Root-MSE</em> equals 2.21</li>
-<li>This means that, in our data, household temperature deviates, on average, by 2.21 degrees Celsius from the regression line</li>
-</ul>
-</section>
-<section id="calculating-root-mse" class="slide level2">
-<h2>Calculating <em>Root-MSE</em></h2>
-<ul>
-<li>In this course you don’t need to learn how to calculate <em>Root-MSE</em></li>
-<li>But you must know how to interpret it</li>
-<li>Here’s the formula:</li>
-</ul>
-<p><span class="math display">\[\textit{Root-MSE} = \sqrt{\frac{RSS}{n-k}} = \sqrt{\frac{\sum_{i = 1}^n(Y_i-\hat{Y_i})^2}{n-k}}\]</span></p>
-<ul>
-<li>Where <span class="math inline">\(k\)</span> is the number of parameters we estimate in the model (in a bivariate regression model we estimate the parameters <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>)</li>
-</ul>
-</section>
 <section id="assumptions-summary" class="slide level2">
 <h2>Assumptions behind the method of least squares</h2>
 <ul>
@@ -2298,7 +2276,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <section id="relationship-strength-and-model-fit" class="slide level2">
 <h2>Relationship strength and model fit</h2>
 <ul>
-<li>Important: the strength of a relationship (given by <span class="math inline">\(b\)</span>) is <strong>not</strong> the same thing as model fit (given by <span class="math inline">\(R^2\)</span> or <em>Root-MSE</em>)</li>
+<li>Important: the strength of a relationship (given by <span class="math inline">\(b\)</span>) is <strong>not</strong> the same thing as model fit (given by <span class="math inline">\(R^2\)</span>)</li>
 </ul>
 <svg viewbox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
   <!-- Poor fit -->
@@ -2362,7 +2340,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <p><span class="math display">\[b \pm t \times se(b)\]</span></p>
 <ul>
 <li>Where the standard error of <span class="math inline">\(b\)</span> is usually denoted <span class="math inline">\(se(b)\)</span></li>
-<li>In this course you don’t need to learn how to calculate <span class="math inline">\(se(b)\)</span> – it’s almost always given by, e.g., Stata or other statistical software</li>
+<li>In this course you don’t need to learn how to calculate <span class="math inline">\(se(b)\)</span> – it’s almost always given by, e.g., R or other statistical software</li>
 <li>The value of <span class="math inline">\(t\)</span> is determined by the chosen confidence level (the critical value)</li>
 <li>In this course you can use <span class="math inline">\(t\)</span> = 1.65 for 90%, <span class="math inline">\(t\)</span> = 1.96 for 95%, <span class="math inline">\(t\)</span> = 2.58 for 99%</li>
 </ul>
@@ -2371,7 +2349,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <h2>Example: temperature and income</h2>
 <ul>
 <li>Consider once again our example with indoor temperature and income</li>
-<li>The estimated slope coefficient for <span class="math inline">\(b\)</span> is 0.13, and from Stata (or other statistical softwares) we also get <span class="math inline">\(se(b) = 0.065\)</span></li>
+<li>The estimated slope coefficient for <span class="math inline">\(b\)</span> is 0.13, and from R (or other statistical softwares) we also get <span class="math inline">\(se(b) = 0.065\)</span></li>
 <li>Suppose we decide on a confidence level of 95%: we then use $t = $ 1.96</li>
 <li>According to the formula we get</li>
 </ul>
@@ -2427,7 +2405,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </tr>
 <tr class="even">
 <td></td>
-<td>(1.858)</td>
+<td>(1.848)</td>
 </tr>
 <tr class="odd">
 <td>Income</td>
@@ -2471,7 +2449,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </tr>
 <tr class="even">
 <td></td>
-<td>(1.858)</td>
+<td>(1.848)</td>
 <td>(…)</td>
 </tr>
 <tr class="odd">

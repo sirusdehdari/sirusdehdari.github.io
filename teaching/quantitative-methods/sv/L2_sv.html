@@ -2228,7 +2228,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <li>Men den är bättre på att prediktera andra observationer</li>
 <li><strong>Modellpassning</strong> mäter hur väl regressionslinjen passar data överlag</li>
 <li>Måtten bygger på residualerna, det vill säga observationernas avvikelser från modellens prediktioner</li>
-<li>Det vanligaste passningsmåttet är <span class="math inline">\(R^2\)</span> och <em>Root-MSE</em></li>
+<li>Det vanligaste passningsmåttet är <span class="math inline">\(R^2\)</span></li>
 </ul>
 </section>
 <section id="r-kvadrat-r2" class="slide level2">
@@ -2253,28 +2253,6 @@ document.addEventListener("DOMContentLoaded", function () {
 <li><span class="math inline">\(TSS\)</span> (Total Sum of Squares på engelska) är summan av de kvadrerade avvikelserna till urvalsmedelvärdet för <span class="math inline">\(Y\)</span></li>
 </ul>
 </section>
-<section id="root-mse" class="slide level2">
-<h2><em>Root-MSE</em></h2>
-<ul>
-<li><em><strong>Root-MSE</strong></em> mäter den genomsnittliga avvikelsen från regressionslinjen</li>
-<li>Ett högt värde indikerar att modellen inte passar data så väl</li>
-<li>Måttet anges i samma enhet som den beroende variabeln</li>
-<li>I rumstemperaturexemplet: <em>Root-MSE</em> är lika med 2,21</li>
-<li>Det betyder att, i våra data, avviker hushållstemperaturen, i genomsnitt, med 2,21 grader Celsius från regressionslinjen</li>
-</ul>
-</section>
-<section id="att-beräkna-root-mse" class="slide level2">
-<h2>Att beräkna <em>Root-MSE</em></h2>
-<ul>
-<li>I denna kurs behöver ni inte lära er beräkna <em>Root-MSE</em></li>
-<li>Men ni måste veta hur man tolkar det</li>
-<li>Här är formeln:</li>
-</ul>
-<p><span class="math display">\[\textit{Root-MSE} = \sqrt{\frac{RSS}{n-k}} = \sqrt{\frac{\sum_{i = 1}^n(Y_i-\hat{Y_i})^2}{n-k}}\]</span></p>
-<ul>
-<li>Där <span class="math inline">\(k\)</span> är antalet parametrar vi skattar i modellen (i en bivariat regressionsmodell skattar vi parametrarna <span class="math inline">\(a\)</span> och <span class="math inline">\(b\)</span>)</li>
-</ul>
-</section>
 <section id="assumptions-summary" class="slide level2">
 <h2>Antaganden bakom minstakvadratmetoden</h2>
 <ul>
@@ -2293,7 +2271,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <section id="modellstyrka-och--passning" class="slide level2">
 <h2>Modellstyrka och -passning</h2>
 <ul>
-<li>Viktigt: styrkan i ett samband (ges av <span class="math inline">\(b\)</span>) är <strong>inte</strong> samma sak som modellpassning (ges av <span class="math inline">\(R^2\)</span> eller <em>Root-MSE</em>)</li>
+<li>Viktigt: styrkan i ett samband (ges av <span class="math inline">\(b\)</span>) är <strong>inte</strong> samma sak som modellpassning (ges av <span class="math inline">\(R^2\)</span>)</li>
 </ul>
 <svg viewbox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" style="max-width:100%">
   <!-- Poor fit -->
@@ -2357,7 +2335,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <p><span class="math display">\[b \pm t \times se(b)\]</span></p>
 <ul>
 <li>Där standardfelet för <span class="math inline">\(b\)</span> vanligtvis betecknas som <span class="math inline">\(se(b)\)</span></li>
-<li>I denna kurs behöver ni inte lära er beräkna <span class="math inline">\(se(b)\)</span> utan det ges nästan alltid av t.ex. Stata eller andra statistikprogram</li>
+<li>I denna kurs behöver ni inte lära er beräkna <span class="math inline">\(se(b)\)</span> utan det ges nästan alltid av t.ex. R eller andra statistikprogram</li>
 <li>Värdet på <span class="math inline">\(t\)</span> avgörs av den konfidensnivå man valt (kritiska värdet)</li>
 <li>I denna kurs kan ni använda <span class="math inline">\(t\)</span> = 1,65 för 90 %, <span class="math inline">\(t\)</span> = 1,96 för 95 %, <span class="math inline">\(t\)</span> = 2,58 för 99 %</li>
 </ul>
@@ -2366,7 +2344,7 @@ document.addEventListener("DOMContentLoaded", function () {
 <h2>Exempel: temperatur och inkomst</h2>
 <ul>
 <li>Betrakta än en gång vårt exempel med inomhustemperatur och inkomst</li>
-<li>Den skattade lutningskoefficienten för <span class="math inline">\(b\)</span> är 0,13, och från Stata får vi även <span class="math inline">\(se(b) = 0{,}065\)</span></li>
+<li>Den skattade lutningskoefficienten för <span class="math inline">\(b\)</span> är 0,13, och från R får vi även <span class="math inline">\(se(b) = 0{,}065\)</span></li>
 <li>Antag att vi bestämmer oss för en konfidensnivå på 95%: vi använder då $t = $ 1,96</li>
 <li>Enligt formeln får vi</li>
 </ul>
@@ -2422,7 +2400,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </tr>
 <tr class="even">
 <td></td>
-<td>(1,858)</td>
+<td>(1,848)</td>
 </tr>
 <tr class="odd">
 <td>Inkomst</td>
@@ -2466,7 +2444,7 @@ document.addEventListener("DOMContentLoaded", function () {
 </tr>
 <tr class="even">
 <td></td>
-<td>(1,858)</td>
+<td>(1,848)</td>
 <td>(…)</td>
 </tr>
 <tr class="odd">
